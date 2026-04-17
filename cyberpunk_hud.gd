@@ -9,8 +9,16 @@ extends CanvasLayer
 @onready var ap: AnimationPlayer = $AP
 
 var cd_labels: Array[Label] = []
+var state_labels: Array[Label] = []
 var log_labels: Array[Label] = []
 var _game_state: Node
+
+const _ABILITY_ACCENT_COLORS: Array[Color] = [
+	Color(0.0, 0.918, 1.0, 1.0),    # cyan
+	Color(1.0, 0.176, 0.584, 1.0),  # magenta
+	Color(1.0, 0.306, 0.306, 1.0),  # red
+]
+const _COOLDOWN_DIM := Color(0.227, 0.251, 0.333, 1.0)
 
 func _ready() -> void:
 	_game_state = get_node("/root/GameState")
@@ -18,6 +26,11 @@ func _ready() -> void:
 		$ThemeRoot/BottomLeft/AbilityBar/Ability1/CD1,
 		$ThemeRoot/BottomLeft/AbilityBar/Ability2/CD2,
 		$ThemeRoot/BottomLeft/AbilityBar/Ability3/CD3,
+	]
+	state_labels = [
+		$ThemeRoot/BottomLeft/AbilityBar/Ability1/State1,
+		$ThemeRoot/BottomLeft/AbilityBar/Ability2/State2,
+		$ThemeRoot/BottomLeft/AbilityBar/Ability3/State3,
 	]
 	log_labels = [
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log1,
@@ -81,8 +94,12 @@ func _on_cooldown_changed(index: int, remaining: float) -> void:
 	if index >= 0 and index < cd_labels.size():
 		if remaining > 0.0:
 			cd_labels[index].text = "%.1f" % remaining
+			state_labels[index].text = "COOLDOWN"
+			state_labels[index].add_theme_color_override("font_color", _COOLDOWN_DIM)
 		else:
 			cd_labels[index].text = ["Q", "E", "R"][index]
+			state_labels[index].text = "ARMED"
+			state_labels[index].add_theme_color_override("font_color", _ABILITY_ACCENT_COLORS[index])
 
 func _on_damage_taken(amount: float) -> void:
 	if ap.has_animation("dmg_flash"):
