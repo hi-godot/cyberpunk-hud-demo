@@ -254,7 +254,7 @@ color = Color(0, 0.918, 1, 0.5)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.91764706, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "// VITALS /////////////////"
+text = "// VITALS"
 
 [node name="HpHeader" type="HBoxContainer" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1501927760]
 layout_mode = 2
@@ -359,7 +359,7 @@ color = Color(0, 0.918, 1, 0.3)
 
 [node name="MinimapLabel" type="Label" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent" unique_id=1786606865]
 layout_mode = 2
-text = "// MINIMAP ////////"
+text = "MINIMAP"
 horizontal_alignment = 1
 
 [node name="CoordLabel" type="Label" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent" unique_id=544682822]
@@ -507,7 +507,7 @@ color = Color(1, 0.41960785, 0.1764706, 1)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.41960785, 0.1764706, 1)
 theme_override_font_sizes/font_size = 12
-text = "// MUNITIONS ////////"
+text = "// MUNITIONS"
 
 [node name="AmmoCount" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=1924521689]
 layout_mode = 2
@@ -555,7 +555,7 @@ theme_override_constants/separation = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
 theme_override_font_sizes/font_size = 12
-text = "// SYSTEM LOG ////////////////"
+text = "// SYSTEM LOG"
 
 [node name="Log1" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=2001786202]
 layout_mode = 2
