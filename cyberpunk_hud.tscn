@@ -525,6 +525,11 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
+[node name="AccentBar" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1153110899]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
 [node name="PauseTitle" type="Label" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=611361551]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.1764706, 0.58431375, 1)
@@ -536,9 +541,19 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "RESUME"
 
+[node name="Sep1" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1029330684]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.3)
+
 [node name="SettingsBtn" type="Button" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1270357999]
 layout_mode = 2
 text = "SETTINGS"
+
+[node name="Sep2" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1582303702]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.3)
 
 [node name="QuitBtn" type="Button" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1167046828]
 layout_mode = 2
@@ -573,6 +588,13 @@ value = 50.0
 [node name="FullscreenCheck" type="CheckBox" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/SettingsPanel/SettingsContent" unique_id=705951981]
 layout_mode = 2
 text = "FULLSCREEN"
+
+[node name="BuildLabel" type="Label" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=764279641]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
+theme_override_font_sizes/font_size = 10
+text = "BUILD 2026.04.15  //  FIRMWARE v3.2.1"
+horizontal_alignment = 1
 
 [node name="AP" type="AnimationPlayer" parent="." unique_id=1755759761]
 libraries/ = SubResource("AnimationLibrary_37jkd")
