@@ -3,6 +3,22 @@
 [ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_tme1c"]
 [ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_appxl"]
 
+[sub_resource type="Animation" id="Animation_appxl"]
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ThemeRoot/LogFeed/LogPanel/Messages/Cursor:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.2)]
+}
+
 [sub_resource type="Animation" id="Animation_tme1c"]
 length = 0.3
 tracks/0/type = "value"
@@ -100,6 +116,7 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_37jkd"]
 _data = {
+&"cursor_blink": SubResource("Animation_appxl"),
 &"dmg_flash": SubResource("Animation_tme1c"),
 &"hp_low_pulse": SubResource("Animation_d1rb2"),
 &"hud_fade_in": SubResource("Animation_eorrx"),
@@ -429,6 +446,7 @@ size_flags_vertical = 3
 
 [node name="Messages" type="VBoxContainer" parent="ThemeRoot/LogFeed/LogPanel" unique_id=592126692]
 layout_mode = 2
+theme_override_constants/separation = 2
 
 [node name="LogHeader" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=305788781]
 layout_mode = 2
@@ -439,26 +457,52 @@ text = "// SYSTEM LOG"
 [node name="Log1" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=2001786202]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.6)
+theme_override_font_sizes/font_size = 11
 text = "[System Online]"
 
 [node name="Log2" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=617064581]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.7)
+theme_override_font_sizes/font_size = 11
 text = "Shield charging..."
 
 [node name="Log3" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=527020565]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.8)
+theme_override_font_sizes/font_size = 11
 text = "Hostile detected"
 
 [node name="Log4" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=313524355]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.9)
+theme_override_font_sizes/font_size = 11
 text = "Ability ready"
 
 [node name="Log5" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1337892839]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="Log6" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1918268355]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.85)
+theme_override_font_sizes/font_size = 11
+
+[node name="Log7" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1623459463]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 1, 0.08, 0.95)
+theme_override_font_sizes/font_size = 11
+
+[node name="Log8" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1252124037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 1, 0.08, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="Cursor" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=433217367]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
+theme_override_font_sizes/font_size = 12
+text = ">_"
 
 [node name="PauseOverlay" type="Control" parent="ThemeRoot" unique_id=1195436141]
 visible = false

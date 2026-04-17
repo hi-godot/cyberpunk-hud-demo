@@ -38,6 +38,9 @@ func _ready() -> void:
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log3,
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log4,
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log5,
+		$ThemeRoot/LogFeed/LogPanel/Messages/Log6,
+		$ThemeRoot/LogFeed/LogPanel/Messages/Log7,
+		$ThemeRoot/LogFeed/LogPanel/Messages/Log8,
 	]
 	_game_state.health_changed.connect(_on_health_changed)
 	_game_state.shield_changed.connect(_on_shield_changed)
@@ -52,6 +55,8 @@ func _ready() -> void:
 	ammo_label.text = str(_game_state.ammo)
 	if ap.has_animation("hud_fade_in"):
 		ap.play("hud_fade_in")
+	if ap.has_animation("cursor_blink"):
+		ap.queue("cursor_blink")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -108,4 +113,5 @@ func _on_damage_taken(amount: float) -> void:
 func _on_log_message(text: String) -> void:
 	for i in range(log_labels.size() - 1):
 		log_labels[i].text = log_labels[i + 1].text
-	log_labels[log_labels.size() - 1].text = text
+	var stamp := Time.get_time_string_from_system()
+	log_labels[log_labels.size() - 1].text = "[%s] %s" % [stamp, text]
