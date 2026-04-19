@@ -70,7 +70,6 @@ func _ready() -> void:
 	if ap.has_animation("cursor_blink"):
 		ap.queue("cursor_blink")
 	_start_hp_breathe()
-	_start_shield_breathe()
 
 func _start_hp_breathe() -> void:
 	# Idle breathe on alpha only — independent of dmg_flash (self_modulate RGB)
@@ -79,17 +78,6 @@ func _start_hp_breathe() -> void:
 	breathe.set_trans(Tween.TRANS_SINE)
 	breathe.tween_property(health_bar, "modulate:a", 0.85, 1.25)
 	breathe.tween_property(health_bar, "modulate:a", 1.0, 1.25)
-
-func _start_shield_breathe() -> void:
-	# Gentle "healthy shield" tint drift from the scene's violet toward near-
-	# white and back. self_modulate multiplies the stylebox fill so the cyan
-	# underlying color stays intact; only the perceived saturation pulses.
-	var base := Color(0.7, 0.4, 1.0, 1.0)
-	var bright := Color(0.95, 0.82, 1.0, 1.0)
-	var breathe := create_tween().set_loops()
-	breathe.set_trans(Tween.TRANS_SINE)
-	breathe.tween_property(shield_bar, "self_modulate", bright, 1.6)
-	breathe.tween_property(shield_bar, "self_modulate", base, 1.6)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):

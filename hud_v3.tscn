@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://da3fqfqv6gtgm" path="res://addons/godot_ai/runtime/draw_recipe.gd" id="3_bh52a"]
 [ext_resource type="Script" uid="uid://cpngs0m2iy4vo" path="res://scripts/brackets.gd" id="4_05wkq"]
 [ext_resource type="Script" uid="uid://66mx71dv8gpo" path="res://scripts/radar_sweep.gd" id="4_12sy4"]
+[ext_resource type="Script" uid="uid://bggfl6gccr63t" path="res://scripts/shield_gradient.gd" id="4_x3brr"]
 [ext_resource type="Script" uid="uid://dpc11l886y2d6" path="res://scripts/cooldown_gauge.gd" id="5_05wkq"]
 [ext_resource type="Script" uid="uid://7gw3tkcl2b6d" path="res://scripts/angular_frame.gd" id="6_xggb1"]
 [ext_resource type="Script" uid="uid://dbh8300bqrb3t" path="res://scripts/log_pulse.gd" id="7_05wkq"]
@@ -280,6 +281,13 @@ custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 value = 50.0
 show_percentage = false
+
+[node name="ShieldGradient" type="Control" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/ShieldBar" unique_id=2028590554]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4_x3brr")
+track_progress = NodePath("..")
 
 [node name="FlavorSerial" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1394414155]
 layout_mode = 2
