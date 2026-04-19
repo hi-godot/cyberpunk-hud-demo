@@ -301,3 +301,67 @@ v2's decorations and add radar/gauge/crosshair/waveform/scanlines surfaced:
   two tweens on the same target have non-overlapping time ranges and the
   second's `from` matches the first's `to` (the common "flash then settle"
   case). Would save the caller from rewriting.
+
+## 2026-04-19 v3.2 angular-frame pass
+
+Built the v3.2 "cyberpunk angular HUD" look on top of v3 — polyline frames
+with diagonal corner cuts, chevron header bands, ruler tick marks, inner
+double-stroke, corner flags, plus an orbiting data-packet dot and scanline
+drift. Two net-new scripts (`angular_frame.gd`, `orbit_dot.gd`), two
+patched scripts (`scanlines.gd`, `cyberpunk_hud.gd`), and three new scene
+nodes on `hud_v3.tscn`.
+
+### 21. Broken plugin symlink gave phantom "plugin_version: 0.0.1" session
+
+- **Tool**: session lifecycle
+- **What I tried**: Activate the `cyberpunk-hud-demo` session and take a
+  game-view screenshot. The session listed `plugin_version: 0.0.1` (wrong —
+  current is 1.1.0).
+- **What happened**: Screenshots silently timed out. `addons/godot_ai` was a
+  symlink to `/Users/davidsarno/Documents/godot-ai/plugin/addons/godot_ai`
+  but that path had been emptied; the real plugin now lives under
+  `/Users/davidsarno/godot-ai/plugin/addons/godot_ai`. Godot booted an
+  in-memory copy of a stale plugin snapshot, so the session connected but
+  the game_helper relay couldn't service screenshot requests.
+- **Workaround**: Fix the symlink (rm + re-ln to the real path), call
+  `editor_reload_plugin`, re-`session_activate` under the new rotated id,
+  then `project_stop` + `project_run`. Screenshots then worked.
+- **Proposed tool change**: `session_list` could surface broken/empty addon
+  paths as a warning alongside `plugin_version`; or the plugin could report
+  its resolved source path so stale in-memory sessions are obvious.
+
+### 22. Game screenshot timeout error lists two likely causes but not the
+plugin-path one
+
+- **Tool**: `editor_screenshot source="game"`
+- **What I tried**: Screenshot the running game right after `project_run`.
+- **What happened**: `Game screenshot timed out. ... check Project Settings
+  → Autoload. ... for headless ... use source='viewport' instead.` In fact
+  the `_mcp_game_helper` autoload WAS registered (the game log showed
+  `registered mcp capture (debugger active=true, logger=true)`), but the
+  addon path was stale (see #21).
+- **Workaround**: Cross-check `session_list.plugin_version` against the
+  known-good plugin version, and re-symlink the addon if they don't match.
+- **Proposed tool change**: Extend the error body to include a third
+  hypothesis: "plugin source may be stale — check `session_list`
+  `plugin_version` and the resolved addon path".
+
+### 23. PanelContainer content_margin forces child Controls to draw from an
+inset origin when emulating outer-edge frames
+
+- **Tool**: `control_draw_recipe`-style draw scripts
+- **What I tried**: Draw a polyline outline that traces the outer visible
+  edge of a `PanelContainer` via a Control child.
+- **What happened**: PanelContainer force-fits its children to the inner
+  content rect (`outer - content_margin * 2`), so the child's `(0,0)` is
+  offset from the panel's true outer corner. Naively drawing from `(0,0)`
+  to `size` gave an outline that was inset by the content margin.
+- **Workaround**: In `_ready()`, read `parent.get_theme_stylebox("panel")`
+  and cache `get_margin(SIDE_*)`, then draw outline from `(-ml, -mt)` to
+  `(size.x + mr, size.y + mb)`. Zero the parent's border_width/corner_radius
+  /shadow via a per-instance stylebox override so the bg fill stays but the
+  polyline "owns" the frame.
+- **Proposed tool change**: A `panel_frame_recipe` helper (or an opt-in
+  `draw_outer_rect` flag on `control_draw_recipe`) that auto-accounts for
+  the parent PanelContainer's content margins would remove the margin math
+  boilerplate. Everyone building HUD frames does this.

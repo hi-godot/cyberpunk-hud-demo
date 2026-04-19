@@ -69,6 +69,15 @@ func _ready() -> void:
 		ap.play("hud_fade_in")
 	if ap.has_animation("cursor_blink"):
 		ap.queue("cursor_blink")
+	_start_hp_breathe()
+
+func _start_hp_breathe() -> void:
+	# Idle breathe on alpha only — independent of dmg_flash (self_modulate RGB)
+	# and _on_hp_direct_hit (tweens style bg_color + position).
+	var breathe := create_tween().set_loops()
+	breathe.set_trans(Tween.TRANS_SINE)
+	breathe.tween_property(health_bar, "modulate:a", 0.85, 1.25)
+	breathe.tween_property(health_bar, "modulate:a", 1.0, 1.25)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
