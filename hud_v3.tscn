@@ -1,0 +1,1060 @@
+[gd_scene format=3 uid="uid://6tj7ce5sra3b"]
+
+[ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_wx3jc"]
+[ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_ng3fr"]
+
+[sub_resource type="Animation" id="Animation_appxl"]
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ThemeRoot/LogFeed/LogPanel/Messages/Cursor:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.2)]
+}
+
+[sub_resource type="Animation" id="Animation_tme1c"]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ThemeRoot/TopLeft:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(16, 16), Vector2(22, 16), Vector2(12, 16), Vector2(19, 16), Vector2(14, 16), Vector2(16, 16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ThemeRoot/TopLeft/HealthGroup/HealthContent/HealthBar:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.3, 0.3, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d1rb2"]
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ThemeRoot/TopLeft/HealthGroup/HealthContent/HealthBar:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.3, 0.3, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_eorrx"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [{
+"a": 0.0,
+"b": 1.0,
+"g": 1.0,
+"r": 1.0
+}, {
+"a": 1.0,
+"b": 1.0,
+"g": 1.0,
+"r": 1.0
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ondah"]
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ThemeRoot/PauseOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ThemeRoot/PauseOverlay/Dimmer/PauseMenu:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.4),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0, -30), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_37jkd"]
+_data = {
+&"cursor_blink": SubResource("Animation_appxl"),
+&"dmg_flash": SubResource("Animation_tme1c"),
+&"hp_low_pulse": SubResource("Animation_d1rb2"),
+&"hud_fade_in": SubResource("Animation_eorrx"),
+&"pause_slide_in": SubResource("Animation_ondah")
+}
+
+[node name="cyberpunk_hud" type="CanvasLayer" unique_id=1062852424]
+script = ExtResource("1_wx3jc")
+
+[node name="ThemeRoot" type="Control" parent="." unique_id=130816903]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_ng3fr")
+
+[node name="TopLeft" type="MarginContainer" parent="ThemeRoot" unique_id=1451683645]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="HealthGroup" type="PanelContainer" parent="ThemeRoot/TopLeft" unique_id=1227981564]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="HealthContent" type="VBoxContainer" parent="ThemeRoot/TopLeft/HealthGroup" unique_id=1366268393]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AccentBar" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1918897057]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BarcodeStrip" type="HBoxContainer" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1191576363]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="@ColorRect@20157" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1871255623]
+custom_minimum_size = Vector2(3, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20158" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=942552622]
+custom_minimum_size = Vector2(1, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.3)
+
+[node name="@ColorRect@20159" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1800924067]
+custom_minimum_size = Vector2(5, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20160" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1329258068]
+custom_minimum_size = Vector2(2, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.3)
+
+[node name="@ColorRect@20161" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1954403720]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20162" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=721800046]
+custom_minimum_size = Vector2(2, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.4)
+
+[node name="@ColorRect@20163" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=327924188]
+custom_minimum_size = Vector2(4, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20164" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=522211904]
+custom_minimum_size = Vector2(3, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.3)
+
+[node name="@ColorRect@20165" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1254756661]
+custom_minimum_size = Vector2(2, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20166" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=2136520482]
+custom_minimum_size = Vector2(5, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.5)
+
+[node name="@ColorRect@20167" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=771031191]
+custom_minimum_size = Vector2(3, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20168" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1253361047]
+custom_minimum_size = Vector2(1, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.3)
+
+[node name="@ColorRect@20169" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1720434205]
+custom_minimum_size = Vector2(4, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20170" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1017204028]
+custom_minimum_size = Vector2(2, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.4)
+
+[node name="@ColorRect@20171" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=617927571]
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20172" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1235310637]
+custom_minimum_size = Vector2(3, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.3)
+
+[node name="@ColorRect@20173" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=1181146592]
+custom_minimum_size = Vector2(2, 8)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="@ColorRect@20174" type="ColorRect" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/BarcodeStrip" unique_id=885810897]
+custom_minimum_size = Vector2(4, 8)
+layout_mode = 2
+color = Color(0, 0.918, 1, 0.5)
+
+[node name="VitalsHeader" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1136106403]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.91764706, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "// VITALS"
+
+[node name="HpHeader" type="HBoxContainer" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1501927760]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/HpHeader" unique_id=1423571276]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.91764706, 1, 1)
+text = "HP"
+
+[node name="HealthVal" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/HpHeader" unique_id=709089547]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.91764706, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "100"
+horizontal_alignment = 2
+
+[node name="HealthBar" type="ProgressBar" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1308256150]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="ShHeader" type="HBoxContainer" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=208543536]
+layout_mode = 2
+
+[node name="ShieldLabel" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/ShHeader" unique_id=592196394]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7019608, 0.4, 1, 1)
+text = "SH"
+
+[node name="ShieldVal" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent/ShHeader" unique_id=1452956870]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7019608, 0.4, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "50"
+horizontal_alignment = 2
+
+[node name="ShieldBar" type="ProgressBar" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=442282371]
+self_modulate = Color(0.7, 0.4, 1, 1)
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 50.0
+show_percentage = false
+
+[node name="FlavorSerial" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1394414155]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
+theme_override_font_sizes/font_size = 10
+text = "SYS::0xFA23 // NOMINAL"
+
+[node name="FlavorBio" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1756487122]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
+theme_override_font_sizes/font_size = 10
+text = "BIOMETRIC LINK :: ACTIVE"
+
+[node name="TopRight" type="MarginContainer" parent="ThemeRoot" unique_id=2002885893]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 16.0
+grow_horizontal = 0
+
+[node name="MinimapFrame" type="PanelContainer" parent="ThemeRoot/TopRight" unique_id=1705770662]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+
+[node name="MinimapContent" type="VBoxContainer" parent="ThemeRoot/TopRight/MinimapFrame" unique_id=594813067]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AccentBar" type="ColorRect" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent" unique_id=1773660405]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="MinimapPlaceholder" type="ColorRect" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent" unique_id=460882061]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+color = Color(0.043137256, 0.050980393, 0.101960786, 1)
+
+[node name="CrosshairH" type="ColorRect" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent/MinimapPlaceholder" unique_id=1620947756]
+layout_mode = 0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_bottom = 1.0
+color = Color(0, 0.918, 1, 0.3)
+
+[node name="CrosshairV" type="ColorRect" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent/MinimapPlaceholder" unique_id=2141921177]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+color = Color(0, 0.918, 1, 0.3)
+
+[node name="MinimapLabel" type="Label" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent" unique_id=1786606865]
+layout_mode = 2
+text = "MINIMAP"
+horizontal_alignment = 1
+
+[node name="CoordLabel" type="Label" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent" unique_id=544682822]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
+theme_override_font_sizes/font_size = 10
+text = "LAT 47.3  //  LON -122.4"
+horizontal_alignment = 1
+
+[node name="BottomLeft" type="VBoxContainer" parent="ThemeRoot" unique_id=106575305]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="AbilityBar" type="HBoxContainer" parent="ThemeRoot/BottomLeft" unique_id=29887881]
+layout_mode = 2
+
+[node name="Ability1" type="VBoxContainer" parent="ThemeRoot/BottomLeft/AbilityBar" unique_id=2056692031]
+layout_mode = 2
+
+[node name="AccentBar1" type="ColorRect" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1" unique_id=1655341125]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="IconWrap1" type="PanelContainer" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1" unique_id=104565061]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+
+[node name="IconLabel1" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1/IconWrap1" unique_id=1300283954]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.91764706, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CD1" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1" unique_id=1097128398]
+layout_mode = 2
+text = "Q"
+horizontal_alignment = 1
+
+[node name="State1" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1" unique_id=842312636]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.91764706, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "ARMED"
+horizontal_alignment = 1
+
+[node name="Ability2" type="VBoxContainer" parent="ThemeRoot/BottomLeft/AbilityBar" unique_id=950140797]
+layout_mode = 2
+
+[node name="AccentBar2" type="ColorRect" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2" unique_id=1588390436]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="IconWrap2" type="PanelContainer" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2" unique_id=560900296]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+
+[node name="IconLabel2" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2/IconWrap2" unique_id=610155179]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1764706, 0.58431375, 1)
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CD2" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2" unique_id=1699975584]
+layout_mode = 2
+text = "E"
+horizontal_alignment = 1
+
+[node name="State2" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2" unique_id=1482660618]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1764706, 0.58431375, 1)
+theme_override_font_sizes/font_size = 10
+text = "ARMED"
+horizontal_alignment = 1
+
+[node name="Ability3" type="VBoxContainer" parent="ThemeRoot/BottomLeft/AbilityBar" unique_id=742947052]
+layout_mode = 2
+
+[node name="AccentBar3" type="ColorRect" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3" unique_id=1835403343]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(1, 0.30588236, 0.30588236, 1)
+
+[node name="IconWrap3" type="PanelContainer" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3" unique_id=1792944384]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+
+[node name="IconLabel3" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3/IconWrap3" unique_id=1717025550]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.30588236, 0.30588236, 1)
+theme_override_font_sizes/font_size = 24
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CD3" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3" unique_id=469970742]
+layout_mode = 2
+text = "R"
+horizontal_alignment = 1
+
+[node name="State3" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3" unique_id=45799410]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.30588236, 0.30588236, 1)
+theme_override_font_sizes/font_size = 10
+text = "ARMED"
+horizontal_alignment = 1
+
+[node name="BottomRight" type="HBoxContainer" parent="ThemeRoot" unique_id=1222579522]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="AmmoGroup" type="PanelContainer" parent="ThemeRoot/BottomRight" unique_id=37683266]
+layout_mode = 2
+
+[node name="AmmoContent" type="VBoxContainer" parent="ThemeRoot/BottomRight/AmmoGroup" unique_id=1646413116]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AccentBar" type="ColorRect" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=1641546060]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="AmmoHeader" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=1133821092]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.41960785, 0.1764706, 1)
+theme_override_font_sizes/font_size = 12
+text = "// MUNITIONS"
+
+[node name="AmmoCount" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=1924521689]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.41960785, 0.1764706, 1)
+theme_override_font_sizes/font_size = 56
+text = "30"
+horizontal_alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=316379195]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.45, 0.2, 0.7)
+text = "AMMO"
+horizontal_alignment = 1
+
+[node name="MagLabel" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=856067832]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
+theme_override_font_sizes/font_size = 10
+text = "MAG 1/4"
+horizontal_alignment = 1
+
+[node name="SerialLabel" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=1931217338]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
+theme_override_font_sizes/font_size = 9
+text = "NO FA23402 // QR 0025"
+horizontal_alignment = 1
+
+[node name="LogFeed" type="VBoxContainer" parent="ThemeRoot" unique_id=1814657659]
+layout_mode = 0
+anchor_left = 0.75
+anchor_top = 0.4
+anchor_right = 0.98
+anchor_bottom = 0.7
+
+[node name="LogPanel" type="PanelContainer" parent="ThemeRoot/LogFeed" unique_id=1021478546]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Messages" type="VBoxContainer" parent="ThemeRoot/LogFeed/LogPanel" unique_id=592126692]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="LogHeader" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=305788781]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
+theme_override_font_sizes/font_size = 12
+text = "// SYSTEM LOG"
+
+[node name="Log1" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=2001786202]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.6)
+theme_override_font_sizes/font_size = 11
+text = "[System Online]"
+
+[node name="Log2" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=617064581]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.7)
+theme_override_font_sizes/font_size = 11
+text = "Shield charging..."
+
+[node name="Log3" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=527020565]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Hostile detected"
+
+[node name="Log4" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=313524355]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "Ability ready"
+
+[node name="Log5" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1337892839]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="Log6" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1918268355]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.85)
+theme_override_font_sizes/font_size = 11
+
+[node name="Log7" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1623459463]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 1, 0.08, 0.95)
+theme_override_font_sizes/font_size = 11
+
+[node name="Log8" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1252124037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 1, 0.08, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="Cursor" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=433217367]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
+theme_override_font_sizes/font_size = 12
+text = ">_"
+
+[node name="VitalsBrackets" type="Control" parent="ThemeRoot" unique_id=2121230040]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="TL_H" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=702083821]
+layout_mode = 0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="TL_V" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=1985985043]
+layout_mode = 0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="TR_H" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=1203339408]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="TR_V" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=764638975]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BL_H" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=32226621]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BL_V" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=500710824]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BR_H" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=1922536815]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BR_V" type="ColorRect" parent="ThemeRoot/VitalsBrackets" unique_id=1050336971]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="MinimapBrackets" type="Control" parent="ThemeRoot" unique_id=7270076]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_right = 1.0
+mouse_filter = 2
+
+[node name="TL_H" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=1260397842]
+layout_mode = 0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="TL_V" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=1912795346]
+layout_mode = 0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="TR_H" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=1232213214]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="TR_V" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=166516103]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BL_H" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=131708479]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BL_V" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=1785914149]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BR_H" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=917036700]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="BR_V" type="ColorRect" parent="ThemeRoot/MinimapBrackets" unique_id=845393263]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0.91764706, 1, 1)
+
+[node name="LogBrackets" type="Control" parent="ThemeRoot" unique_id=142700712]
+anchors_preset = 0
+anchor_left = 0.75
+anchor_top = 0.4
+anchor_right = 0.98
+anchor_bottom = 0.7
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="TL_H" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=1509760274]
+layout_mode = 0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="TL_V" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=1496812301]
+layout_mode = 0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="TR_H" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=883764458]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="TR_V" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=2095160969]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="BL_H" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=1558052217]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="BL_V" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=886035445]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="BR_H" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=14660888]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="BR_V" type="ColorRect" parent="ThemeRoot/LogBrackets" unique_id=1231495933]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="AmmoBrackets" type="Control" parent="ThemeRoot" unique_id=1955830065]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TL_H" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=902817617]
+layout_mode = 0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="TL_V" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=1021410351]
+layout_mode = 0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="TR_H" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=370146199]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="TR_V" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=1526380429]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="BL_H" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=1862030893]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="BL_V" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=1030642149]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="BR_H" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=1323356662]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="BR_V" type="ColorRect" parent="ThemeRoot/AmmoBrackets" unique_id=1844648109]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.41960785, 0.1764706, 1)
+
+[node name="PauseOverlay" type="Control" parent="ThemeRoot" unique_id=1195436141]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dimmer" type="ColorRect" parent="ThemeRoot/PauseOverlay" unique_id=1697214592]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="PauseMenu" type="VBoxContainer" parent="ThemeRoot/PauseOverlay/Dimmer" unique_id=1314722989]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="AccentBar" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1153110899]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="PauseTitle" type="Label" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=611361551]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.1764706, 0.58431375, 1)
+theme_override_font_sizes/font_size = 28
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=247943886]
+layout_mode = 2
+text = "RESUME"
+
+[node name="Sep1" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1029330684]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.3)
+
+[node name="SettingsBtn" type="Button" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1270357999]
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="Sep2" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1582303702]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.3)
+
+[node name="QuitBtn" type="Button" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1167046828]
+layout_mode = 2
+text = "QUIT"
+
+[node name="SettingsPanel" type="PanelContainer" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=1524865335]
+visible = false
+layout_mode = 2
+
+[node name="SettingsContent" type="VBoxContainer" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/SettingsPanel" unique_id=441643351]
+layout_mode = 2
+
+[node name="@Label@19222" type="Label" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/SettingsPanel/SettingsContent" unique_id=1966451815]
+layout_mode = 2
+text = "MASTER VOLUME"
+
+[node name="VolumeSlider" type="HSlider" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/SettingsPanel/SettingsContent" unique_id=751705883]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+value = 80.0
+
+[node name="@Label@19223" type="Label" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/SettingsPanel/SettingsContent" unique_id=68183125]
+layout_mode = 2
+text = "MOUSE SENSITIVITY"
+
+[node name="SensSlider" type="HSlider" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/SettingsPanel/SettingsContent" unique_id=1841959065]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+min_value = 1.0
+value = 50.0
+
+[node name="FullscreenCheck" type="CheckBox" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/SettingsPanel/SettingsContent" unique_id=705951981]
+layout_mode = 2
+text = "FULLSCREEN"
+
+[node name="QRWrap" type="CenterContainer" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=85760639]
+layout_mode = 2
+
+[node name="QRBlock" type="GridContainer" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap" unique_id=173065706]
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 5
+
+[node name="@ColorRect@20175" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=2057834199]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20176" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1848616274]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20177" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=214788679]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20178" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=354467017]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20179" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=445252692]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20180" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=26501659]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20181" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1396503927]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20182" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1856057965]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20183" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1788151653]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20184" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1973255310]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20185" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=359356727]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20186" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=153730364]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20187" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=2005113601]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20188" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1584406049]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20189" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=613698780]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20190" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=587104428]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20191" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=224183985]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20192" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=938929936]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20193" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1146937028]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20194" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=375301062]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20195" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1296990669]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20196" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=838588198]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20197" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=61010150]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.176, 0.584, 0.15)
+
+[node name="@ColorRect@20198" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=1383137643]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="@ColorRect@20199" type="ColorRect" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu/QRWrap/QRBlock" unique_id=579199125]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+color = Color(1, 0.1764706, 0.58431375, 1)
+
+[node name="BuildLabel" type="Label" parent="ThemeRoot/PauseOverlay/Dimmer/PauseMenu" unique_id=764279641]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
+theme_override_font_sizes/font_size = 10
+text = "BUILD 2026.04.15  //  FIRMWARE v3.2.1"
+horizontal_alignment = 1
+
+[node name="AP" type="AnimationPlayer" parent="." unique_id=1755759761]
+libraries/ = SubResource("AnimationLibrary_37jkd")
+autoplay = &"hud_fade_in"

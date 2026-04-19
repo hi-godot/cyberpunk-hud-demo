@@ -5,7 +5,7 @@ extends Node
 ## compare the pre-polish v1 against the terminal-aesthetic v2 without
 ## editing any scene files. Add more entries + matching res://hud_vN.tscn
 ## files as new versions are built.
-@export_enum("v1", "v2") var hud_version: String = "v2"
+@export_enum("v1", "v2", "v3") var hud_version: String = "v3"
 
 func _ready() -> void:
 	var path := "res://hud_%s.tscn" % hud_version
