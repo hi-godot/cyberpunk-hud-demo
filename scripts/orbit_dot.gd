@@ -6,10 +6,10 @@ extends Control
 ## traverses the panel's outer perimeter (offset inward by `edge_inset`)
 ## at a constant speed. A short fading trail behind the dot implies motion.
 
-@export var color: Color = Color(1.0, 0.42, 0.18, 1.0)
-@export var dot_radius: float = 3.0
-@export var trail_segments: int = 7
-@export var trail_spacing: float = 0.012  # phase units between trail samples
+@export var color: Color = Color(1.0, 0.42, 0.18, 0.55)
+@export var dot_radius: float = 1.8
+@export var trail_segments: int = 5
+@export var trail_spacing: float = 0.014  # phase units between trail samples
 @export var period: float = 5.5  # seconds per orbit
 @export var edge_inset: float = 6.0  # how far inside the outer edge to travel
 @export var start_phase: float = 0.0
