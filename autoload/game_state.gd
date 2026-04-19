@@ -3,6 +3,7 @@ extends Node
 signal health_changed(value: float, max_value: float)
 signal shield_changed(value: float, max_value: float)
 signal ammo_changed(value: int)
+signal credits_changed(value: int, delta: int)
 signal ability_cooldown_changed(index: int, remaining: float)
 signal damage_taken(amount: float)
 signal log_message(text: String)
@@ -12,6 +13,7 @@ var max_health: float = 100.0
 var shield: float = 50.0
 var max_shield: float = 100.0
 var ammo: int = 30
+var credits: int = 8500
 
 var cooldowns: Array[float] = [0.0, 0.0, 0.0]
 var cooldown_max: Array[float] = [5.0, 8.0, 12.0]
@@ -21,6 +23,8 @@ var _damage_timer: float = 0.0
 var _damage_interval: float = 4.0
 var _log_timer: float = 0.0
 var _log_interval: float = 3.0
+var _credit_burst_timer: float = 0.0
+var _credit_burst_interval: float = 1.6
 
 var _log_messages: Array[String] = [
 	"Shield charging...", "Hostile detected", "Ability ready",
@@ -44,6 +48,22 @@ func _process(delta: float) -> void:
 	if _log_timer >= _log_interval:
 		_log_timer = 0.0
 		log_message.emit(_log_messages[randi() % _log_messages.size()])
+	_credit_burst_timer += delta
+	if _credit_burst_timer >= _credit_burst_interval:
+		_credit_burst_timer = 0.0
+		_credit_burst_interval = randf_range(0.6, 2.4)
+		_credit_burst()
+
+func _credit_burst() -> void:
+	# Debit a random chunk. Occasionally "income" tops the balance back up
+	# so the counter never runs dry during the demo loop.
+	var delta: int
+	if credits < 500 or randf() < 0.06:
+		delta = randi_range(1200, 3500)
+	else:
+		delta = -randi_range(25, 180)
+	credits = max(credits + delta, 0)
+	credits_changed.emit(credits, delta)
 
 func take_damage(amount: float) -> void:
 	var shield_absorb := minf(shield, amount)

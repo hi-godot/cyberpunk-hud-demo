@@ -10,6 +10,7 @@ extends CanvasLayer
 
 var cd_labels: Array[Label] = []
 var state_labels: Array[Label] = []
+var ability_nodes: Array[Control] = []
 var log_labels: Array[Label] = []
 var _game_state: Node
 
@@ -19,6 +20,8 @@ const _ABILITY_ACCENT_COLORS: Array[Color] = [
 	Color(1.0, 0.306, 0.306, 1.0),  # red
 ]
 const _COOLDOWN_DIM := Color(0.227, 0.251, 0.333, 1.0)
+const _CREDIT_SPEND := Color(1.0, 0.42, 0.18, 1.0)  # orange flash
+const _CREDIT_GAIN := Color(0.22, 1.0, 0.08, 1.0)   # green flash
 
 func _ready() -> void:
 	_game_state = get_node("/root/GameState")
@@ -32,6 +35,11 @@ func _ready() -> void:
 		$ThemeRoot/BottomLeft/AbilityBar/Ability2/State2,
 		$ThemeRoot/BottomLeft/AbilityBar/Ability3/State3,
 	]
+	ability_nodes = [
+		$ThemeRoot/BottomLeft/AbilityBar/Ability1,
+		$ThemeRoot/BottomLeft/AbilityBar/Ability2,
+		$ThemeRoot/BottomLeft/AbilityBar/Ability3,
+	]
 	log_labels = [
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log1,
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log2,
@@ -42,6 +50,8 @@ func _ready() -> void:
 	_game_state.health_changed.connect(_on_health_changed)
 	_game_state.shield_changed.connect(_on_shield_changed)
 	_game_state.ammo_changed.connect(_on_ammo_changed)
+	if _game_state.has_signal("credits_changed"):
+		_game_state.credits_changed.connect(_on_credits_changed)
 	_game_state.ability_cooldown_changed.connect(_on_cooldown_changed)
 	_game_state.damage_taken.connect(_on_damage_taken)
 	_game_state.log_message.connect(_on_log_message)
@@ -49,7 +59,10 @@ func _ready() -> void:
 	health_val.text = str(int(_game_state.health))
 	shield_bar.value = _game_state.shield
 	shield_val.text = str(int(_game_state.shield))
-	ammo_label.text = str(_game_state.ammo)
+	if "credits" in _game_state:
+		ammo_label.text = _format_credits(_game_state.credits)
+	else:
+		ammo_label.text = str(_game_state.ammo)
 	if ap.has_animation("hud_fade_in"):
 		ap.play("hud_fade_in")
 	if ap.has_animation("cursor_blink"):
@@ -61,12 +74,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ability_1"):
 		_game_state.use_ability(0)
+		_shake_ability(0)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ability_2"):
 		_game_state.use_ability(1)
+		_shake_ability(1)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ability_3"):
 		_game_state.use_ability(2)
+		_shake_ability(2)
 		get_viewport().set_input_as_handled()
 
 func _toggle_pause() -> void:
@@ -90,7 +106,18 @@ func _on_shield_changed(value: float, max_value: float) -> void:
 	shield_val.text = str(int(value))
 
 func _on_ammo_changed(value: int) -> void:
-	ammo_label.text = str(value)
+	# Legacy path; only fires if nothing else is driving ammo_label.
+	# When GameState.credits_changed is wired, _on_credits_changed wins.
+	if not (_game_state != null and "credits" in _game_state):
+		ammo_label.text = str(value)
+
+func _on_credits_changed(value: int, delta: int) -> void:
+	ammo_label.text = _format_credits(value)
+	# Brief color flash: orange for debit, green for top-up.
+	var flash := _CREDIT_SPEND if delta < 0 else _CREDIT_GAIN
+	ammo_label.modulate = flash
+	var tween := create_tween()
+	tween.tween_property(ammo_label, "modulate", Color.WHITE, 0.35)
 
 func _on_cooldown_changed(index: int, remaining: float) -> void:
 	if index >= 0 and index < cd_labels.size():
@@ -104,6 +131,10 @@ func _on_cooldown_changed(index: int, remaining: float) -> void:
 			state_labels[index].add_theme_color_override("font_color", _ABILITY_ACCENT_COLORS[index])
 
 func _on_damage_taken(amount: float) -> void:
+	# Intentional: only flash HealthBar red. The panel-shake track used to
+	# live here (in the dmg_flash animation) and read as "the UI got hit"
+	# rather than "the character got hit" -- we moved the shake to the
+	# ability buttons instead so it reads as a fire/recoil motion.
 	if ap.has_animation("dmg_flash"):
 		ap.play("dmg_flash")
 
@@ -112,3 +143,32 @@ func _on_log_message(text: String) -> void:
 		log_labels[i].text = log_labels[i + 1].text
 	var stamp := Time.get_time_string_from_system()
 	log_labels[log_labels.size() - 1].text = "[%s] %s" % [stamp, text]
+
+func _shake_ability(index: int) -> void:
+	if index < 0 or index >= ability_nodes.size():
+		return
+	var node := ability_nodes[index]
+	if node == null:
+		return
+	var origin := node.position
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	for i in range(6):
+		var dx := randi_range(-5, 5)
+		var dy := randi_range(-3, 3)
+		tween.tween_property(node, "position", origin + Vector2(dx, dy), 0.035)
+	tween.tween_property(node, "position", origin, 0.05)
+
+func _format_credits(value: int) -> String:
+	# Simple thousands separator (Godot has no built-in locale formatter
+	# for ints without pulling in the locale system).
+	var s := str(value)
+	var out := ""
+	var count := 0
+	for i in range(s.length() - 1, -1, -1):
+		out = s[i] + out
+		count += 1
+		if count == 3 and i > 0:
+			out = "," + out
+			count = 0
+	return out

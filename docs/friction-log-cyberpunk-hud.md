@@ -170,3 +170,134 @@ These gaps were surfaced by the exercise:
 | `cyberpunk_hud.gd` | `script_create` | HUD controller script |
 | `hud_loader.gd` | `script_create` | Runtime scene instancing workaround |
 | `project.godot` | `autoload_add` + `input_map_*` | Modified: autoload + 3 input actions |
+
+---
+
+## 2026-04-17 v2 polish pass
+
+Confirmed shipped since the original exercise: `animation_delete`, per-side
+StyleBoxFlat params (`border`/`corners`/`margins`/`shadow` dicts),
+`editor_screenshot source="game"`, `overwrite` on `animation_create*`.
+New friction during the polish:
+
+### 13. First-time plugin install requires manual `Project Settings → Plugins` tick
+
+- **Tool**: N/A (setup)
+- **What I tried**: Auto-enable `godot_ai` on a fresh project so MCP tools work
+  end-to-end without the user touching the UI.
+- **What happened**: Without the plugin enabled there's no MCP session, so we
+  can't call `EditorInterface.set_plugin_enabled`. Writing
+  `[editor_plugins] enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")`
+  into `project.godot` before first launch gets stripped because Godot hasn't
+  indexed the addon yet on first boot.
+- **Workaround**: Launch Godot once (indexes addons), then add the entry and
+  relaunch. Or have the user tick the checkbox once.
+- **Proposed tool change**: Ship a `script/install-plugin <project-path>` that
+  symlinks + does the two-phase boot, or document the sequence.
+
+### 14. Floating children inside a Container get force-laid-out
+
+- **Tool**: `node_create`, `ui_set_anchor_preset`
+- **What I tried**: Corner-tick ColorRects pinned to `HealthGroup`'s four
+  corners to frame the panel.
+- **What happened**: Direct children of `PanelContainer` are stretched to fill
+  its rect. `ui_set_anchor_preset top_left` has no visible effect inside a
+  Container.
+- **Workaround**: Skipped corner ticks. The v3 pass fixed it by reparenting
+  the overlay to the grandparent (a `MarginContainer` whose children aren't
+  re-anchored once they have a custom layout, effectively still forcing a
+  single-rect fill, but sitting on the outer edge).
+- **Proposed tool change**: `ui_set_anchor_preset` could detect "parent is a
+  Container" and return a helpful error pointing to the workaround, or a
+  `ui_float_within(panel_path, corner)` helper that wraps + places correctly.
+
+### 15. `animation_preset_pulse` is scale-only, not a generic pulse
+
+- **Tool**: `animation_preset_pulse`
+- **What I tried**: Drive a blinking cursor via modulate-alpha ping-pong
+  (`property=modulate:a`, `from=0.2`, `to=1.0`).
+- **What happened**: The preset hard-codes `scale` as the animated property;
+  `property` isn't a param. Only the `from_scale` / `to_scale` naming hints
+  at that.
+- **Workaround**: `animation_create_simple` with a `modulate` tween and
+  `loop_mode=pingpong`.
+- **Proposed tool change**: Either rename to `animation_preset_scale_pulse`,
+  or generalise with `property`/`from`/`to` params.
+
+### 16. AnimationPlayer is single-channel — autoplay + idle loop conflict
+
+- **Tool**: `animation_set_autoplay`
+- **What I tried**: Autoplay `hud_fade_in` AND start the `cursor_blink` idle
+  loop together on scene load.
+- **What happened**: Autoplay takes one clip name, AnimationPlayer plays one
+  clip at a time; the blink couldn't start until the fade finished.
+- **Workaround**: `ap.queue("cursor_blink")` in `_ready()` after the fade
+  play call. Queue mechanism runs cursor_blink once the intro ends.
+- **Proposed tool change**: Document the queue pattern in
+  `animation_set_autoplay`'s docstring, or add a `animation_queue` tool that
+  sets up the queue without a script edit.
+
+### 17. MCP session drops (code 1001) mid-batch on long runs
+
+- **Tool**: N/A (HTTP transport)
+- **What I tried**: Long sequence of `node_create` + `node_set_property` calls
+  (Phase C ability polish, ~40+ calls).
+- **What happened**: Mid-stream `Session not found` / `No active Godot
+  session`. Plugin log showed `MCP | disconnected (code 1001)` followed by
+  reconnect attempts. After reconnect the session was no longer "active" and
+  needed `session_activate` again.
+- **Workaround**: Pin every call with an explicit `session_id` once the drop
+  happened, and re-activate on each reconnect.
+- **Proposed tool change**: Either preserve active-session identity across
+  reconnects, or surface a clearer "session disconnected" error.
+
+## 2026-04-19 v3 recipe-based pass
+
+Plugin v1.1.0 shipped `control_draw_recipe` (the tool proposed in the v2.5
+planning prompt) and the `_mcp_game_helper` autoload. Using them to rebuild
+v2's decorations and add radar/gauge/crosshair/waveform/scanlines surfaced:
+
+### 18. `node_reparent` rejects moving a node to its ancestor
+
+- **Tool**: `node_reparent`
+- **What I tried**: `node_reparent /cyberpunk_hud/ThemeRoot/TopLeft/HealthGroup/Brackets`
+  with `new_parent=/cyberpunk_hud/ThemeRoot/TopLeft` (moving Brackets up one
+  level to its grandparent).
+- **What happened**: `INVALID_PARAMS: Cannot reparent a node to itself or its
+  descendant`. The destination is an **ancestor**, not a descendant — the
+  guard is rejecting the wrong case.
+- **Workaround**: `node_delete` + `node_create` with attach + property set
+  (loses undo atomicity, doubles the call count).
+- **Proposed tool change**: Fix the ancestor/descendant check. A node's
+  grandparent is a legal reparent target (you can do this in the Godot editor
+  via drag-and-drop).
+
+### 19. `editor_screenshot source="game"` times out after `editor_reload_plugin`
+
+- **Tool**: `editor_screenshot`
+- **What I tried**: After pulling a newer plugin and calling
+  `editor_reload_plugin` (which rotated the session ID), immediately take a
+  game-view screenshot while the previously-running game was still alive.
+- **What happened**: 15s timeout on the IPC. The running game process had
+  the old plugin's `_mcp_game_helper` bound, so the debugger-channel relay
+  the new plugin uses couldn't reach it.
+- **Workaround**: `project_stop` + `project_run` to respawn the game under
+  the new plugin, then screenshot works.
+- **Proposed tool change**: `editor_reload_plugin` could stop any running
+  game automatically (or at least return a warning flagging the stale autoload).
+
+### 20. `animation_create_simple` rejects duplicate targets even for sequential keyframes
+
+- **Tool**: `animation_create_simple`
+- **What I tried**: Two tweens on the same `self_modulate` property — first a
+  fast fade to red (0→0.05s), then a slow fade back to white (0.05→0.3s).
+- **What happened**: `INVALID_PARAMS: Duplicate tween target
+  '...:self_modulate' — merge keyframes into a single track via
+  animation_add_property_track instead of two separate tweens.`
+- **Workaround**: Did exactly that — `animation_create` + one
+  `animation_add_property_track` with 3 keyframes. The error message is
+  accurate and actionable, so really this is a UX suggestion.
+- **Proposed tool change**: `animation_create_simple` could auto-merge when
+  two tweens on the same target have non-overlapping time ranges and the
+  second's `from` matches the first's `to` (the common "flash then settle"
+  case). Would save the caller from rewriting.
