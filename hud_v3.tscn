@@ -292,13 +292,14 @@ theme_override_font_sizes/font_size = 13
 text = "BIOMETRIC LINK :: ACTIVE"
 
 [node name="TopRight" type="MarginContainer" parent="ThemeRoot" unique_id=2002885893]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -16.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 16.0
+offset_left = -565.0
+offset_top = 17.0
+offset_right = -345.0
+offset_bottom = 216.0
 grow_horizontal = 0
 
 [node name="MinimapFrame" type="PanelContainer" parent="ThemeRoot/TopRight" unique_id=1705770662]
@@ -354,13 +355,14 @@ text = "LAT 47.3  //  LON -122.4"
 horizontal_alignment = 1
 
 [node name="BottomLeft" type="VBoxContainer" parent="ThemeRoot" unique_id=106575305]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = -16.0
+offset_left = 395.0
+offset_top = -309.0
+offset_right = 635.0
+offset_bottom = -171.0
 grow_vertical = 0
 
 [node name="AbilityBar" type="HBoxContainer" parent="ThemeRoot/BottomLeft" unique_id=29887881]
@@ -479,17 +481,15 @@ text = "ARMED"
 horizontal_alignment = 1
 
 [node name="BottomRight" type="HBoxContainer" parent="ThemeRoot" unique_id=1222579522]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -16.0
-offset_right = -16.0
-offset_bottom = -16.0
+offset_left = -331.0
+offset_top = 19.0
+offset_right = -167.0
+offset_bottom = 203.0
 grow_horizontal = 0
-grow_vertical = 0
 
 [node name="AmmoGroup" type="PanelContainer" parent="ThemeRoot/BottomRight" unique_id=37683266]
 layout_mode = 2
@@ -536,13 +536,35 @@ theme_override_font_sizes/font_size = 9
 text = "ACCT 0xFA23402 // LEDGER 0025"
 horizontal_alignment = 1
 
+[node name="AmmoBrackets" type="Control" parent="ThemeRoot" unique_id=781971748]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -558.0
+offset_top = -315.365
+offset_right = -364.83502
+offset_bottom = -132.70996
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.8, 0.9600025)
+mouse_filter = 2
+script = ExtResource("4_05wkq")
+color = Color(1, 0.41960785, 0.1764706, 0.54901963)
+
 [node name="LogFeed" type="VBoxContainer" parent="ThemeRoot" unique_id=1814657659]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.45
 anchor_right = 0.4
 anchor_bottom = 0.72
 offset_left = 16.0
+offset_top = 4.0
 offset_right = -16.0
+offset_bottom = 8.199982
 
 [node name="LogPanel" type="PanelContainer" parent="ThemeRoot/LogFeed" unique_id=1021478546]
 layout_mode = 2
@@ -595,6 +617,7 @@ theme_override_font_sizes/font_size = 12
 text = ">_"
 
 [node name="Crosshair" type="Control" parent="ThemeRoot" unique_id=1893601392]
+visible = false
 custom_minimum_size = Vector2(100, 100)
 anchors_preset = 0
 anchor_left = 0.5
@@ -663,38 +686,28 @@ metadata/_ops = [{
 }]
 
 [node name="Scanlines" type="Control" parent="ThemeRoot" unique_id=1018500370]
-anchors_preset = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("7_xggb1")
 color = Color(1, 1, 1, 0.08)
 
 [node name="LogBrackets" type="Control" parent="ThemeRoot" unique_id=539755661]
-anchors_preset = 0
+layout_mode = 1
 anchor_top = 0.45
 anchor_right = 0.4
 anchor_bottom = 0.72
-offset_left = 10.0
-offset_top = -4.0
-offset_right = -10.0
-offset_bottom = 4.0
+offset_left = 23.0
+offset_top = 11.0
+offset_right = 7.529999
+offset_bottom = 21.649994
+scale = Vector2(0.9200003, 0.87999755)
 mouse_filter = 2
 script = ExtResource("4_05wkq")
-color = Color(0.22352941, 1, 0.078431375, 1)
-
-[node name="AmmoBrackets" type="Control" parent="ThemeRoot" unique_id=781971748]
-anchors_preset = 0
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -196.0
-offset_top = -192.0
-offset_right = -4.0
-offset_bottom = -4.0
-mouse_filter = 2
-script = ExtResource("4_05wkq")
-color = Color(1, 0.41960785, 0.1764706, 1)
+color = Color(0.22352941, 1, 0.078431375, 0.36862746)
 
 [node name="PauseOverlay" type="Control" parent="ThemeRoot" unique_id=1195436141]
 visible = false

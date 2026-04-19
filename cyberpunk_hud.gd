@@ -54,6 +54,8 @@ func _ready() -> void:
 		_game_state.credits_changed.connect(_on_credits_changed)
 	_game_state.ability_cooldown_changed.connect(_on_cooldown_changed)
 	_game_state.damage_taken.connect(_on_damage_taken)
+	if _game_state.has_signal("hp_direct_hit"):
+		_game_state.hp_direct_hit.connect(_on_hp_direct_hit)
 	_game_state.log_message.connect(_on_log_message)
 	health_bar.value = _game_state.health
 	health_val.text = str(int(_game_state.health))
@@ -96,9 +98,6 @@ func _on_health_changed(value: float, max_value: float) -> void:
 	health_bar.max_value = max_value
 	health_bar.value = value
 	health_val.text = str(int(value))
-	if value / max_value < 0.3 and ap.has_animation("hp_low_pulse"):
-		if not ap.is_playing() or ap.current_animation != "hp_low_pulse":
-			ap.play("hp_low_pulse")
 
 func _on_shield_changed(value: float, max_value: float) -> void:
 	shield_bar.max_value = max_value
@@ -130,13 +129,26 @@ func _on_cooldown_changed(index: int, remaining: float) -> void:
 			state_labels[index].text = "ARMED"
 			state_labels[index].add_theme_color_override("font_color", _ABILITY_ACCENT_COLORS[index])
 
-func _on_damage_taken(amount: float) -> void:
-	# Intentional: only flash HealthBar red. The panel-shake track used to
-	# live here (in the dmg_flash animation) and read as "the UI got hit"
-	# rather than "the character got hit" -- we moved the shake to the
-	# ability buttons instead so it reads as a fire/recoil motion.
-	if ap.has_animation("dmg_flash"):
-		ap.play("dmg_flash")
+func _on_hp_direct_hit(_amount: float) -> void:
+	var origin := health_bar.position
+	var tween := create_tween()
+	tween.set_parallel(false)
+	tween.set_trans(Tween.TRANS_SINE)
+	for i in range(5):
+		var dx := randi_range(-6, 6)
+		var dy := randi_range(-3, 3)
+		tween.tween_property(health_bar, "position", origin + Vector2(dx, dy), 0.03)
+	tween.tween_property(health_bar, "position", origin, 0.04)
+	var style := health_bar.get_theme_stylebox("fill").duplicate() as StyleBoxFlat
+	health_bar.add_theme_stylebox_override("fill", style)
+	var original_color := style.bg_color
+	style.bg_color = Color(1.0, 0.1, 0.1, 1.0)
+	var flash_tween := create_tween()
+	flash_tween.tween_interval(0.2)
+	flash_tween.tween_property(style, "bg_color", original_color, 1.2)
+
+func _on_damage_taken(_amount: float) -> void:
+	pass
 
 func _on_log_message(text: String) -> void:
 	for i in range(log_labels.size() - 1):

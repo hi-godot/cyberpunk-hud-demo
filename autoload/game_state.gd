@@ -6,6 +6,7 @@ signal ammo_changed(value: int)
 signal credits_changed(value: int, delta: int)
 signal ability_cooldown_changed(index: int, remaining: float)
 signal damage_taken(amount: float)
+signal hp_direct_hit(amount: float)
 signal log_message(text: String)
 
 var health: float = 100.0
@@ -13,14 +14,17 @@ var max_health: float = 100.0
 var shield: float = 50.0
 var max_shield: float = 100.0
 var ammo: int = 30
-var credits: int = 8500
+var credits: int = 850
 
 var cooldowns: Array[float] = [0.0, 0.0, 0.0]
 var cooldown_max: Array[float] = [1.25, 2.0, 3.0]
 
 var _shield_regen_rate: float = 3.0
+var _hp_regen_rate: float = 5.0
 var _damage_timer: float = 0.0
 var _damage_interval: float = 4.0
+var _hp_hit_timer: float = 1.5
+var _hp_hit_interval: float = 2.5
 var _log_timer: float = 0.0
 var _log_interval: float = 3.0
 var _credit_burst_timer: float = 0.0
@@ -36,6 +40,17 @@ func _process(delta: float) -> void:
 	if shield < max_shield:
 		shield = minf(shield + _shield_regen_rate * delta, max_shield)
 		shield_changed.emit(shield, max_shield)
+	if health < max_health:
+		health = minf(health + _hp_regen_rate * delta, max_health)
+		health_changed.emit(health, max_health)
+	_hp_hit_timer += delta
+	if _hp_hit_timer >= _hp_hit_interval:
+		_hp_hit_timer = 0.0
+		_hp_hit_interval = randf_range(2.0, 3.0)
+		var amount := randf_range(10.0, 20.0)
+		health = maxf(health - amount, 0.0)
+		health_changed.emit(health, max_health)
+		hp_direct_hit.emit(amount)
 	for i in range(cooldowns.size()):
 		if cooldowns[i] > 0.0:
 			cooldowns[i] = maxf(cooldowns[i] - delta, 0.0)
