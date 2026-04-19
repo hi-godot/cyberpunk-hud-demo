@@ -302,7 +302,7 @@ theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
 theme_override_font_sizes/font_size = 13
 text = "BIOMETRIC LINK :: ACTIVE"
 
-[node name="Brackets" type="Control" parent="ThemeRoot/TopLeft/HealthGroup" unique_id=2064628540]
+[node name="Brackets" type="Control" parent="ThemeRoot/TopLeft" unique_id=1784949885]
 layout_mode = 2
 script = ExtResource("4_05wkq")
 
@@ -368,7 +368,7 @@ theme_override_font_sizes/font_size = 10
 text = "LAT 47.3  //  LON -122.4"
 horizontal_alignment = 1
 
-[node name="Brackets" type="Control" parent="ThemeRoot/TopRight/MinimapFrame" unique_id=1955650533]
+[node name="Brackets" type="Control" parent="ThemeRoot/TopRight" unique_id=1109350100]
 layout_mode = 2
 script = ExtResource("4_05wkq")
 
@@ -555,11 +555,6 @@ theme_override_font_sizes/font_size = 9
 text = "NO FA23402 // QR 0025"
 horizontal_alignment = 1
 
-[node name="Brackets" type="Control" parent="ThemeRoot/BottomRight/AmmoGroup" unique_id=174825337]
-layout_mode = 2
-script = ExtResource("4_05wkq")
-color = Color(1, 0.41960785, 0.1764706, 1)
-
 [node name="LogFeed" type="VBoxContainer" parent="ThemeRoot" unique_id=1814657659]
 layout_mode = 0
 anchor_top = 0.45
@@ -616,11 +611,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
 theme_override_font_sizes/font_size = 12
 text = ">_"
-
-[node name="Brackets" type="Control" parent="ThemeRoot/LogFeed/LogPanel" unique_id=544154349]
-layout_mode = 2
-script = ExtResource("4_05wkq")
-color = Color(0.22352941, 1, 0.078431375, 1)
 
 [node name="Crosshair" type="Control" parent="ThemeRoot" unique_id=1893601392]
 custom_minimum_size = Vector2(100, 100)
