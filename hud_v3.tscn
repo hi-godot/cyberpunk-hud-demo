@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_wx3jc"]
 [ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_ng3fr"]
 [ext_resource type="Script" uid="uid://da3fqfqv6gtgm" path="res://addons/godot_ai/runtime/draw_recipe.gd" id="3_bh52a"]
+[ext_resource type="Script" uid="uid://cpngs0m2iy4vo" path="res://scripts/brackets.gd" id="4_05wkq"]
 [ext_resource type="Script" uid="uid://66mx71dv8gpo" path="res://scripts/radar_sweep.gd" id="4_12sy4"]
 [ext_resource type="Script" uid="uid://dpc11l886y2d6" path="res://scripts/cooldown_gauge.gd" id="5_05wkq"]
 [ext_resource type="Script" uid="uid://cinnpsvsrxajl" path="res://scripts/waveform.gd" id="6_uagrg"]
@@ -149,7 +150,7 @@ offset_right = 16.0
 offset_bottom = 16.0
 
 [node name="HealthGroup" type="PanelContainer" parent="ThemeRoot/TopLeft" unique_id=1227981564]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 
 [node name="HealthContent" type="VBoxContainer" parent="ThemeRoot/TopLeft/HealthGroup" unique_id=1366268393]
@@ -257,7 +258,7 @@ text = "HP"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0.91764706, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 28
 text = "100"
 horizontal_alignment = 2
 
@@ -279,7 +280,7 @@ text = "SH"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.7019608, 0.4, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 28
 text = "50"
 horizontal_alignment = 2
 
@@ -293,14 +294,18 @@ show_percentage = false
 [node name="FlavorSerial" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1394414155]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 13
 text = "SYS::0xFA23 // NOMINAL"
 
 [node name="FlavorBio" type="Label" parent="ThemeRoot/TopLeft/HealthGroup/HealthContent" unique_id=1756487122]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 13
 text = "BIOMETRIC LINK :: ACTIVE"
+
+[node name="Brackets" type="Control" parent="ThemeRoot/TopLeft/HealthGroup" unique_id=2064628540]
+layout_mode = 2
+script = ExtResource("4_05wkq")
 
 [node name="TopRight" type="MarginContainer" parent="ThemeRoot" unique_id=2002885893]
 layout_mode = 0
@@ -313,7 +318,7 @@ offset_bottom = 16.0
 grow_horizontal = 0
 
 [node name="MinimapFrame" type="PanelContainer" parent="ThemeRoot/TopRight" unique_id=1705770662]
-custom_minimum_size = Vector2(160, 160)
+custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
 
 [node name="MinimapContent" type="VBoxContainer" parent="ThemeRoot/TopRight/MinimapFrame" unique_id=594813067]
@@ -364,6 +369,10 @@ theme_override_font_sizes/font_size = 10
 text = "LAT 47.3  //  LON -122.4"
 horizontal_alignment = 1
 
+[node name="Brackets" type="Control" parent="ThemeRoot/TopRight/MinimapFrame" unique_id=1955650533]
+layout_mode = 2
+script = ExtResource("4_05wkq")
+
 [node name="BottomLeft" type="VBoxContainer" parent="ThemeRoot" unique_id=106575305]
 layout_mode = 0
 anchor_top = 1.0
@@ -386,7 +395,7 @@ layout_mode = 2
 color = Color(0, 0.91764706, 1, 1)
 
 [node name="IconWrap1" type="PanelContainer" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1" unique_id=104565061]
-custom_minimum_size = Vector2(56, 56)
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 
 [node name="IconLabel1" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1/IconWrap1" unique_id=1300283954]
@@ -422,7 +431,7 @@ layout_mode = 2
 color = Color(1, 0.1764706, 0.58431375, 1)
 
 [node name="IconWrap2" type="PanelContainer" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2" unique_id=560900296]
-custom_minimum_size = Vector2(56, 56)
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 
 [node name="IconLabel2" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2/IconWrap2" unique_id=610155179]
@@ -460,7 +469,7 @@ layout_mode = 2
 color = Color(1, 0.30588236, 0.30588236, 1)
 
 [node name="IconWrap3" type="PanelContainer" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3" unique_id=1792944384]
-custom_minimum_size = Vector2(56, 56)
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 
 [node name="IconLabel3" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3/IconWrap3" unique_id=1717025550]
@@ -523,7 +532,7 @@ text = "// MUNITIONS"
 [node name="AmmoCount" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=1924521689]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.41960785, 0.1764706, 1)
-theme_override_font_sizes/font_size = 56
+theme_override_font_sizes/font_size = 72
 text = "30"
 horizontal_alignment = 1
 
@@ -546,6 +555,11 @@ theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
 theme_override_font_sizes/font_size = 9
 text = "NO FA23402 // QR 0025"
 horizontal_alignment = 1
+
+[node name="Brackets" type="Control" parent="ThemeRoot/BottomRight/AmmoGroup" unique_id=174825337]
+layout_mode = 2
+script = ExtResource("4_05wkq")
+color = Color(1, 0.41960785, 0.1764706, 1)
 
 [node name="LogFeed" type="VBoxContainer" parent="ThemeRoot" unique_id=1814657659]
 layout_mode = 0
@@ -623,235 +637,10 @@ custom_minimum_size = Vector2(0, 22)
 layout_mode = 2
 script = ExtResource("6_uagrg")
 
-[node name="VitalsBrackets" type="Control" parent="ThemeRoot" unique_id=2121230040]
-anchors_preset = 0
-mouse_filter = 2
-script = ExtResource("3_bh52a")
-metadata/_ops = [{
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(18, 0),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(0, 18),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(294, 0),
-"to": Vector2(276, 0),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(294, 0),
-"to": Vector2(294, 18),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 212),
-"to": Vector2(18, 212),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 212),
-"to": Vector2(0, 194),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(294, 212),
-"to": Vector2(276, 212),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(294, 212),
-"to": Vector2(294, 194),
-"width": 2.0
-}]
-
-[node name="MinimapBrackets" type="Control" parent="ThemeRoot" unique_id=7270076]
-anchors_preset = 0
-anchor_left = 1.0
-anchor_right = 1.0
-mouse_filter = 2
-script = ExtResource("3_bh52a")
-metadata/_ops = [{
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(18, 0),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(0, 18),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(174, 0),
-"to": Vector2(156, 0),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(174, 0),
-"to": Vector2(174, 18),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 214),
-"to": Vector2(18, 214),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(0, 214),
-"to": Vector2(0, 196),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(174, 214),
-"to": Vector2(156, 214),
-"width": 2.0
-}, {
-"color": Color(0, 0.91764706, 1, 1),
-"draw": "line",
-"from": Vector2(174, 214),
-"to": Vector2(174, 196),
-"width": 2.0
-}]
-
-[node name="LogBrackets" type="Control" parent="ThemeRoot" unique_id=142700712]
-anchors_preset = 0
-anchor_left = 0.75
-anchor_top = 0.4
-anchor_right = 0.98
-anchor_bottom = 0.7
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-script = ExtResource("3_bh52a")
-metadata/_ops = [{
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(20, 0),
-"width": 2.0
-}, {
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(0, 20),
-"width": 2.0
-}, {
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(441, 0),
-"to": Vector2(421, 0),
-"width": 2.0
-}, {
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(441, 0),
-"to": Vector2(441, 20),
-"width": 2.0
-}, {
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(0, 332),
-"to": Vector2(20, 332),
-"width": 2.0
-}, {
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(0, 332),
-"to": Vector2(0, 312),
-"width": 2.0
-}, {
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(441, 332),
-"to": Vector2(421, 332),
-"width": 2.0
-}, {
-"color": Color(0.22352941, 1, 0.078431375, 1),
-"draw": "line",
-"from": Vector2(441, 332),
-"to": Vector2(441, 312),
-"width": 2.0
-}]
-
-[node name="AmmoBrackets" type="Control" parent="ThemeRoot" unique_id=1955830065]
-anchors_preset = 0
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-script = ExtResource("3_bh52a")
-metadata/_ops = [{
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(18, 0),
-"width": 2.0
-}, {
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(0, 0),
-"to": Vector2(0, 18),
-"width": 2.0
-}, {
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(162, 0),
-"to": Vector2(144, 0),
-"width": 2.0
-}, {
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(162, 0),
-"to": Vector2(162, 18),
-"width": 2.0
-}, {
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(0, 182),
-"to": Vector2(18, 182),
-"width": 2.0
-}, {
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(0, 182),
-"to": Vector2(0, 164),
-"width": 2.0
-}, {
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(162, 182),
-"to": Vector2(144, 182),
-"width": 2.0
-}, {
-"color": Color(1, 0.41960785, 0.1764706, 1),
-"draw": "line",
-"from": Vector2(162, 182),
-"to": Vector2(162, 164),
-"width": 2.0
-}]
+[node name="Brackets" type="Control" parent="ThemeRoot/LogFeed/LogPanel" unique_id=544154349]
+layout_mode = 2
+script = ExtResource("4_05wkq")
+color = Color(0.22352941, 1, 0.078431375, 1)
 
 [node name="Crosshair" type="Control" parent="ThemeRoot" unique_id=1893601392]
 custom_minimum_size = Vector2(60, 60)
@@ -926,6 +715,7 @@ anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("7_xggb1")
+color = Color(1, 1, 1, 0.08)
 
 [node name="PauseOverlay" type="Control" parent="ThemeRoot" unique_id=1195436141]
 visible = false
