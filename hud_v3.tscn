@@ -291,10 +291,6 @@ theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
 theme_override_font_sizes/font_size = 13
 text = "BIOMETRIC LINK :: ACTIVE"
 
-[node name="Brackets" type="Control" parent="ThemeRoot/TopLeft" unique_id=1784949885]
-layout_mode = 2
-script = ExtResource("4_05wkq")
-
 [node name="TopRight" type="MarginContainer" parent="ThemeRoot" unique_id=2002885893]
 layout_mode = 0
 anchor_left = 1.0
@@ -356,10 +352,6 @@ theme_override_colors/font_color = Color(0.22745098, 0.2509804, 0.33333334, 1)
 theme_override_font_sizes/font_size = 10
 text = "LAT 47.3  //  LON -122.4"
 horizontal_alignment = 1
-
-[node name="Brackets" type="Control" parent="ThemeRoot/TopRight" unique_id=1109350100]
-layout_mode = 2
-script = ExtResource("4_05wkq")
 
 [node name="BottomLeft" type="VBoxContainer" parent="ThemeRoot" unique_id=106575305]
 layout_mode = 0
@@ -676,6 +668,33 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("7_xggb1")
 color = Color(1, 1, 1, 0.08)
+
+[node name="LogBrackets" type="Control" parent="ThemeRoot" unique_id=539755661]
+anchors_preset = 0
+anchor_top = 0.45
+anchor_right = 0.4
+anchor_bottom = 0.72
+offset_left = 10.0
+offset_top = -4.0
+offset_right = -10.0
+offset_bottom = 4.0
+mouse_filter = 2
+script = ExtResource("4_05wkq")
+color = Color(0.22352941, 1, 0.078431375, 1)
+
+[node name="AmmoBrackets" type="Control" parent="ThemeRoot" unique_id=781971748]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -192.0
+offset_right = -4.0
+offset_bottom = -4.0
+mouse_filter = 2
+script = ExtResource("4_05wkq")
+color = Color(1, 0.41960785, 0.1764706, 1)
 
 [node name="PauseOverlay" type="Control" parent="ThemeRoot" unique_id=1195436141]
 visible = false
