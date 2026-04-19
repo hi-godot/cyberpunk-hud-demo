@@ -16,7 +16,7 @@ var ammo: int = 30
 var credits: int = 8500
 
 var cooldowns: Array[float] = [0.0, 0.0, 0.0]
-var cooldown_max: Array[float] = [5.0, 8.0, 12.0]
+var cooldown_max: Array[float] = [1.25, 2.0, 3.0]
 
 var _shield_regen_rate: float = 3.0
 var _damage_timer: float = 0.0
