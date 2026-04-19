@@ -69,16 +69,23 @@ func _process(delta: float) -> void:
 		_credit_burst_interval = randf_range(0.6, 2.4)
 		_credit_burst()
 
+const MAX_CREDITS := 9999
+
 func _credit_burst() -> void:
 	# Debit a random chunk. Occasionally "income" tops the balance back up
-	# so the counter never runs dry during the demo loop.
+	# so the counter never runs dry during the demo loop. Capped at 9999 to
+	# keep the HUD display at four digits (five would resize the panel).
 	var delta: int
 	if credits < 500 or randf() < 0.06:
 		delta = randi_range(1200, 3500)
 	else:
 		delta = -randi_range(25, 180)
-	credits = max(credits + delta, 0)
-	credits_changed.emit(credits, delta)
+	var new_credits := clampi(credits + delta, 0, MAX_CREDITS)
+	var applied_delta := new_credits - credits
+	if applied_delta == 0:
+		return
+	credits = new_credits
+	credits_changed.emit(credits, applied_delta)
 
 func take_damage(amount: float) -> void:
 	var shield_absorb := minf(shield, amount)
