@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://5bboqk7iqkhp"]
+[gd_scene format=3 uid="uid://6tj7ce5sra3b"]
 
-[ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_tme1c"]
-[ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_appxl"]
+[ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_wx3jc"]
+[ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_ng3fr"]
 
 [sub_resource type="Animation" id="Animation_appxl"]
 length = 0.5
@@ -124,7 +124,7 @@ _data = {
 }
 
 [node name="cyberpunk_hud" type="CanvasLayer" unique_id=1062852424]
-script = ExtResource("1_tme1c")
+script = ExtResource("1_wx3jc")
 
 [node name="ThemeRoot" type="Control" parent="." unique_id=130816903]
 layout_mode = 3
@@ -134,7 +134,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme = ExtResource("2_appxl")
+theme = ExtResource("2_ng3fr")
 
 [node name="TopLeft" type="MarginContainer" parent="ThemeRoot" unique_id=1451683645]
 layout_mode = 0
