@@ -13,6 +13,8 @@ var state_labels: Array[Label] = []
 var ability_nodes: Array[Control] = []
 var log_labels: Array[Label] = []
 var _game_state: Node
+var _displayed_credits: float = 0.0
+var _credit_tick_tween: Tween = null
 
 const _ABILITY_ACCENT_COLORS: Array[Color] = [
 	Color(0.0, 0.918, 1.0, 1.0),    # cyan
@@ -62,6 +64,7 @@ func _ready() -> void:
 	shield_bar.value = _game_state.shield
 	shield_val.text = str(int(_game_state.shield))
 	if "credits" in _game_state:
+		_displayed_credits = float(_game_state.credits)
 		ammo_label.text = _format_credits(_game_state.credits)
 	else:
 		ammo_label.text = str(_game_state.ammo)
@@ -120,12 +123,31 @@ func _on_ammo_changed(value: int) -> void:
 		ammo_label.text = str(value)
 
 func _on_credits_changed(value: int, delta: int) -> void:
-	ammo_label.text = _format_credits(value)
 	# Brief color flash: orange for debit, green for top-up.
 	var flash := _CREDIT_SPEND if delta < 0 else _CREDIT_GAIN
 	ammo_label.modulate = flash
-	var tween := create_tween()
-	tween.tween_property(ammo_label, "modulate", Color.WHITE, 0.35)
+	var flash_tween := create_tween()
+	flash_tween.tween_property(ammo_label, "modulate", Color.WHITE, 0.35)
+	if delta >= 0:
+		# Gains snap — the ticker animation is reserved for spends so it reads
+		# as "draining".
+		if _credit_tick_tween != null and _credit_tick_tween.is_running():
+			_credit_tick_tween.kill()
+		_displayed_credits = float(value)
+		ammo_label.text = _format_credits(value)
+		return
+	# Fast-forward counter: tween the displayed number down to the new value,
+	# rewriting the label each frame.
+	if _credit_tick_tween != null and _credit_tick_tween.is_running():
+		_credit_tick_tween.kill()
+	var duration := clampf(float(absi(delta)) / 700.0, 0.18, 0.45)
+	_credit_tick_tween = create_tween()
+	_credit_tick_tween.tween_method(_set_displayed_credits, _displayed_credits, float(value), duration) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _set_displayed_credits(v: float) -> void:
+	_displayed_credits = v
+	ammo_label.text = _format_credits(int(round(v)))
 
 func _on_cooldown_changed(index: int, remaining: float) -> void:
 	if index >= 0 and index < cd_labels.size():

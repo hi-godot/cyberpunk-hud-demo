@@ -79,7 +79,7 @@ func _credit_burst() -> void:
 	if credits < 500 or randf() < 0.06:
 		delta = randi_range(1200, 3500)
 	else:
-		delta = -randi_range(25, 180)
+		delta = -randi_range(50, 200)
 	var new_credits := clampi(credits + delta, 0, MAX_CREDITS)
 	var applied_delta := new_credits - credits
 	if applied_delta == 0:
