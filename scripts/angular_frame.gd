@@ -50,6 +50,7 @@ var _ml: float = 0.0
 var _mt: float = 0.0
 var _mr: float = 0.0
 var _mb: float = 0.0
+var _bg_color: Color = Color(0.04, 0.05, 0.12, 0.85)
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -70,6 +71,10 @@ func _install_override_stylebox() -> void:
 	var sbf := sb.duplicate() as StyleBoxFlat
 	if sbf == null:
 		return
+	# Take over the bg fill so the diagonal corner cut clips the fill too
+	# (the default rectangular bg pokes past our polyline otherwise).
+	_bg_color = sbf.bg_color
+	sbf.bg_color = Color(0.0, 0.0, 0.0, 0.0)
 	sbf.border_width_left = 0
 	sbf.border_width_top = 0
 	sbf.border_width_right = 0
@@ -103,25 +108,28 @@ func _draw() -> void:
 	if x1 - x0 <= 0.0 or y1 - y0 <= 0.0:
 		return
 
-	_draw_outline(x0, y0, x1, y1, corner_cut, color, outline_width)
+	var outer_path := _frame_path(x0, y0, x1, y1, corner_cut)
+	# Fill first so everything else paints on top of it.
+	_draw_fill(outer_path, _bg_color)
+	_draw_outline(outer_path, color, outline_width)
 	if inner_inset > 0.0:
 		var inner_cut := maxf(corner_cut - inner_inset, 2.0)
 		var ic := Color(color.r, color.g, color.b, color.a * inner_alpha)
-		_draw_outline(
+		var inner_path := _frame_path(
 			x0 + inner_inset, y0 + inner_inset,
 			x1 - inner_inset, y1 - inner_inset,
-			inner_cut, ic, inner_width
+			inner_cut
 		)
+		_draw_outline(inner_path, ic, inner_width)
 	_draw_chevrons(x0, y0, x1)
 	_draw_ticks(x0, x1, y1)
 	_draw_corner_flags(x0, y0, x1, y1)
 
-func _draw_outline(
-	x0: float, y0: float, x1: float, y1: float,
-	cut: float, c: Color, w: float
-) -> void:
+func _frame_path(
+	x0: float, y0: float, x1: float, y1: float, cut: float
+) -> PackedVector2Array:
 	var points := PackedVector2Array()
-	# Top edge, walking clockwise from top-left.
+	# Walk clockwise from top-left, inserting diagonal cuts at enabled corners.
 	if cut_top_left and cut > 0.0:
 		points.append(Vector2(x0, y0 + cut))
 		points.append(Vector2(x0 + cut, y0))
@@ -142,9 +150,17 @@ func _draw_outline(
 		points.append(Vector2(x0, y1 - cut))
 	else:
 		points.append(Vector2(x0, y1))
-	# Close the path back to the starting point.
-	points.append(points[0])
-	draw_polyline(points, c, w, true)
+	return points
+
+func _draw_fill(path: PackedVector2Array, c: Color) -> void:
+	if c.a <= 0.0 or path.size() < 3:
+		return
+	draw_polygon(path, PackedColorArray([c]))
+
+func _draw_outline(path: PackedVector2Array, c: Color, w: float) -> void:
+	var loop := path.duplicate()
+	loop.append(loop[0])
+	draw_polyline(loop, c, w, true)
 
 func _draw_chevrons(x0: float, y0: float, x1: float) -> void:
 	if chevron_count <= 0 or chevron_width <= 0.0:

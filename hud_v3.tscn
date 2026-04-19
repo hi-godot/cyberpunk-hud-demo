@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_wx3jc"]
 [ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_ng3fr"]
-[ext_resource type="Script" path="res://addons/godot_ai/runtime/draw_recipe.gd" id="3_bh52a"]
+[ext_resource type="Script" uid="uid://da3fqfqv6gtgm" path="res://addons/godot_ai/runtime/draw_recipe.gd" id="3_bh52a"]
 [ext_resource type="Script" uid="uid://cpngs0m2iy4vo" path="res://scripts/brackets.gd" id="4_05wkq"]
 [ext_resource type="Script" uid="uid://66mx71dv8gpo" path="res://scripts/radar_sweep.gd" id="4_12sy4"]
 [ext_resource type="Script" uid="uid://dpc11l886y2d6" path="res://scripts/cooldown_gauge.gd" id="5_05wkq"]
@@ -496,6 +496,13 @@ grow_horizontal = 0
 [node name="AmmoGroup" type="PanelContainer" parent="ThemeRoot/BottomRight" unique_id=37683266]
 layout_mode = 2
 
+[node name="AngularFrame" type="Control" parent="ThemeRoot/BottomRight/AmmoGroup" unique_id=2104738547]
+layout_mode = 2
+script = ExtResource("6_xggb1")
+chevron_count = 3
+chevron_width = 14.0
+tick_count = 8
+
 [node name="AmmoContent" type="VBoxContainer" parent="ThemeRoot/BottomRight/AmmoGroup" unique_id=1646413116]
 layout_mode = 2
 theme_override_constants/separation = 4
@@ -538,13 +545,6 @@ theme_override_font_sizes/font_size = 9
 text = "ACCT 0xFA23402 // LEDGER 0025"
 horizontal_alignment = 1
 
-[node name="AngularFrame" type="Control" parent="ThemeRoot/BottomRight/AmmoGroup" unique_id=2104738547]
-layout_mode = 2
-script = ExtResource("6_xggb1")
-chevron_count = 3
-chevron_width = 14.0
-tick_count = 8
-
 [node name="OrbitDot" type="Control" parent="ThemeRoot/BottomRight/AmmoGroup" unique_id=272223917]
 layout_mode = 2
 script = ExtResource("7_x3brr")
@@ -582,6 +582,10 @@ offset_bottom = 8.199982
 [node name="LogPanel" type="PanelContainer" parent="ThemeRoot/LogFeed" unique_id=1021478546]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="AngularFrame" type="Control" parent="ThemeRoot/LogFeed/LogPanel" unique_id=1340449332]
+layout_mode = 2
+script = ExtResource("6_xggb1")
 
 [node name="Messages" type="VBoxContainer" parent="ThemeRoot/LogFeed/LogPanel" unique_id=592126692]
 layout_mode = 2
@@ -628,10 +632,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
 theme_override_font_sizes/font_size = 12
 text = ">_"
-
-[node name="AngularFrame" type="Control" parent="ThemeRoot/LogFeed/LogPanel" unique_id=1340449332]
-layout_mode = 2
-script = ExtResource("6_xggb1")
 
 [node name="Crosshair" type="Control" parent="ThemeRoot" unique_id=1893601392]
 visible = false
