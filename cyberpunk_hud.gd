@@ -85,15 +85,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ability_1"):
 		_game_state.use_ability(0)
-		_shake_ability(0)
+		_bounce_ability(0)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ability_2"):
 		_game_state.use_ability(1)
-		_shake_ability(1)
+		_bounce_ability(1)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ability_3"):
 		_game_state.use_ability(2)
-		_shake_ability(2)
+		_bounce_ability(2)
 		get_viewport().set_input_as_handled()
 
 func _toggle_pause() -> void:
@@ -139,15 +139,16 @@ func _on_cooldown_changed(index: int, remaining: float) -> void:
 			state_labels[index].add_theme_color_override("font_color", _ABILITY_ACCENT_COLORS[index])
 
 func _on_hp_direct_hit(_amount: float) -> void:
+	# Tiny jitter — just enough to register the hit without reading as a shake.
 	var origin := health_bar.position
 	var tween := create_tween()
 	tween.set_parallel(false)
 	tween.set_trans(Tween.TRANS_SINE)
-	for i in range(5):
-		var dx := randi_range(-6, 6)
-		var dy := randi_range(-3, 3)
-		tween.tween_property(health_bar, "position", origin + Vector2(dx, dy), 0.03)
-	tween.tween_property(health_bar, "position", origin, 0.04)
+	for i in range(3):
+		var dx := randi_range(-2, 2)
+		var dy := randi_range(-1, 1)
+		tween.tween_property(health_bar, "position", origin + Vector2(dx, dy), 0.025)
+	tween.tween_property(health_bar, "position", origin, 0.035)
 	var style := health_bar.get_theme_stylebox("fill").duplicate() as StyleBoxFlat
 	health_bar.add_theme_stylebox_override("fill", style)
 	var original_color := style.bg_color
@@ -165,20 +166,19 @@ func _on_log_message(text: String) -> void:
 	var stamp := Time.get_time_string_from_system()
 	log_labels[log_labels.size() - 1].text = "[%s] %s" % [stamp, text]
 
-func _shake_ability(index: int) -> void:
+func _bounce_ability(index: int) -> void:
 	if index < 0 or index >= ability_nodes.size():
 		return
 	var node := ability_nodes[index]
 	if node == null:
 		return
-	var origin := node.position
+	# Center-pivot so the scale pops radially from the icon, not the top-left.
+	node.pivot_offset = node.size * 0.5
 	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_SINE)
-	for i in range(6):
-		var dx := randi_range(-5, 5)
-		var dy := randi_range(-3, 3)
-		tween.tween_property(node, "position", origin + Vector2(dx, dy), 0.035)
-	tween.tween_property(node, "position", origin, 0.05)
+	tween.tween_property(node, "scale", Vector2(1.18, 1.18), 0.08) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "scale", Vector2.ONE, 0.42) \
+		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 func _format_credits(value: int) -> String:
 	# Simple thousands separator (Godot has no built-in locale formatter
