@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_wx3jc"]
 [ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_ng3fr"]
 [ext_resource type="Script" uid="uid://da3fqfqv6gtgm" path="res://addons/godot_ai/runtime/draw_recipe.gd" id="3_bh52a"]
+[ext_resource type="Script" uid="uid://66mx71dv8gpo" path="res://scripts/radar_sweep.gd" id="4_12sy4"]
+[ext_resource type="Script" uid="uid://dpc11l886y2d6" path="res://scripts/cooldown_gauge.gd" id="5_05wkq"]
+[ext_resource type="Script" uid="uid://cinnpsvsrxajl" path="res://scripts/waveform.gd" id="6_uagrg"]
+[ext_resource type="Script" uid="uid://bxox3f76frukr" path="res://scripts/scanlines.gd" id="7_xggb1"]
 
 [sub_resource type="Animation" id="Animation_appxl"]
 length = 0.5
@@ -342,6 +346,12 @@ anchor_bottom = 1.0
 offset_right = 1.0
 color = Color(0, 0.918, 1, 0.3)
 
+[node name="RadarSweep" type="Control" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent/MinimapPlaceholder" unique_id=1442367535]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4_12sy4")
+
 [node name="MinimapLabel" type="Label" parent="ThemeRoot/TopRight/MinimapFrame/MinimapContent" unique_id=1786606865]
 layout_mode = 2
 text = "MINIMAP"
@@ -387,6 +397,10 @@ text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="GaugeRing" type="Control" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1/IconWrap1" unique_id=1107091137]
+layout_mode = 2
+script = ExtResource("5_05wkq")
+
 [node name="CD1" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability1" unique_id=1097128398]
 layout_mode = 2
 text = "Q"
@@ -419,6 +433,12 @@ text = "2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="GaugeRing" type="Control" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2/IconWrap2" unique_id=1197472233]
+layout_mode = 2
+script = ExtResource("5_05wkq")
+ability_index = 1
+color = Color(1, 0.1764706, 0.58431375, 1)
+
 [node name="CD2" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability2" unique_id=1699975584]
 layout_mode = 2
 text = "E"
@@ -450,6 +470,12 @@ theme_override_font_sizes/font_size = 24
 text = "3"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GaugeRing" type="Control" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3/IconWrap3" unique_id=319032584]
+layout_mode = 2
+script = ExtResource("5_05wkq")
+ability_index = 2
+color = Color(1, 0.30588236, 0.30588236, 1)
 
 [node name="CD3" type="Label" parent="ThemeRoot/BottomLeft/AbilityBar/Ability3" unique_id=469970742]
 layout_mode = 2
@@ -591,6 +617,11 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
 theme_override_font_sizes/font_size = 12
 text = ">_"
+
+[node name="Waveform" type="Control" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=183651737]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+script = ExtResource("6_uagrg")
 
 [node name="VitalsBrackets" type="Control" parent="ThemeRoot" unique_id=2121230040]
 anchors_preset = 0
@@ -821,6 +852,80 @@ metadata/_ops = [{
 "to": Vector2(162, 164),
 "width": 2.0
 }]
+
+[node name="Crosshair" type="Control" parent="ThemeRoot" unique_id=1893601392]
+custom_minimum_size = Vector2(60, 60)
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 2
+script = ExtResource("3_bh52a")
+metadata/_ops = [{
+"color": Color(0, 0.91764706, 1, 0.8),
+"draw": "line",
+"from": Vector2(30, 4),
+"to": Vector2(30, 16),
+"width": 1.5
+}, {
+"color": Color(0, 0.91764706, 1, 0.8),
+"draw": "line",
+"from": Vector2(30, 44),
+"to": Vector2(30, 56),
+"width": 1.5
+}, {
+"color": Color(0, 0.91764706, 1, 0.8),
+"draw": "line",
+"from": Vector2(4, 30),
+"to": Vector2(16, 30),
+"width": 1.5
+}, {
+"color": Color(0, 0.91764706, 1, 0.8),
+"draw": "line",
+"from": Vector2(44, 30),
+"to": Vector2(56, 30),
+"width": 1.5
+}, {
+"color": Color(0, 0.91764706, 1, 0.6),
+"draw": "line",
+"from": Vector2(28, 0),
+"to": Vector2(32, 0),
+"width": 1.0
+}, {
+"color": Color(0, 0.91764706, 1, 0.6),
+"draw": "line",
+"from": Vector2(28, 60),
+"to": Vector2(32, 60),
+"width": 1.0
+}, {
+"color": Color(0, 0.91764706, 1, 0.6),
+"draw": "line",
+"from": Vector2(0, 28),
+"to": Vector2(0, 32),
+"width": 1.0
+}, {
+"color": Color(0, 0.91764706, 1, 0.6),
+"draw": "line",
+"from": Vector2(60, 28),
+"to": Vector2(60, 32),
+"width": 1.0
+}, {
+"center": Vector2(30, 30),
+"color": Color(0, 0.91764706, 1, 0.8),
+"draw": "circle",
+"radius": 1.5
+}]
+
+[node name="Scanlines" type="Control" parent="ThemeRoot" unique_id=1018500370]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("7_xggb1")
 
 [node name="PauseOverlay" type="Control" parent="ThemeRoot" unique_id=1195436141]
 visible = false
