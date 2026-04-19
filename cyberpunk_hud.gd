@@ -38,9 +38,6 @@ func _ready() -> void:
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log3,
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log4,
 		$ThemeRoot/LogFeed/LogPanel/Messages/Log5,
-		$ThemeRoot/LogFeed/LogPanel/Messages/Log6,
-		$ThemeRoot/LogFeed/LogPanel/Messages/Log7,
-		$ThemeRoot/LogFeed/LogPanel/Messages/Log8,
 	]
 	_game_state.health_changed.connect(_on_health_changed)
 	_game_state.shield_changed.connect(_on_shield_changed)

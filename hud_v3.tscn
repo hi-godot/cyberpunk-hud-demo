@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://cpngs0m2iy4vo" path="res://scripts/brackets.gd" id="4_05wkq"]
 [ext_resource type="Script" uid="uid://66mx71dv8gpo" path="res://scripts/radar_sweep.gd" id="4_12sy4"]
 [ext_resource type="Script" uid="uid://dpc11l886y2d6" path="res://scripts/cooldown_gauge.gd" id="5_05wkq"]
-[ext_resource type="Script" uid="uid://cinnpsvsrxajl" path="res://scripts/waveform.gd" id="6_uagrg"]
 [ext_resource type="Script" uid="uid://bxox3f76frukr" path="res://scripts/scanlines.gd" id="7_xggb1"]
 
 [sub_resource type="Animation" id="Animation_appxl"]
@@ -318,7 +317,7 @@ offset_bottom = 16.0
 grow_horizontal = 0
 
 [node name="MinimapFrame" type="PanelContainer" parent="ThemeRoot/TopRight" unique_id=1705770662]
-custom_minimum_size = Vector2(220, 220)
+custom_minimum_size = Vector2(220, 180)
 layout_mode = 2
 
 [node name="MinimapContent" type="VBoxContainer" parent="ThemeRoot/TopRight/MinimapFrame" unique_id=594813067]
@@ -532,7 +531,7 @@ text = "// MUNITIONS"
 [node name="AmmoCount" type="Label" parent="ThemeRoot/BottomRight/AmmoGroup/AmmoContent" unique_id=1924521689]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.41960785, 0.1764706, 1)
-theme_override_font_sizes/font_size = 72
+theme_override_font_sizes/font_size = 60
 text = "30"
 horizontal_alignment = 1
 
@@ -563,10 +562,11 @@ color = Color(1, 0.41960785, 0.1764706, 1)
 
 [node name="LogFeed" type="VBoxContainer" parent="ThemeRoot" unique_id=1814657659]
 layout_mode = 0
-anchor_left = 0.75
-anchor_top = 0.4
-anchor_right = 0.98
-anchor_bottom = 0.7
+anchor_top = 0.45
+anchor_right = 0.4
+anchor_bottom = 0.72
+offset_left = 16.0
+offset_right = -16.0
 
 [node name="LogPanel" type="PanelContainer" parent="ThemeRoot/LogFeed" unique_id=1021478546]
 layout_mode = 2
@@ -611,31 +611,11 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
 theme_override_font_sizes/font_size = 11
 
-[node name="Log6" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1918268355]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.3, 0.9, 0.2, 0.85)
-theme_override_font_sizes/font_size = 11
-
-[node name="Log7" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1623459463]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 1, 0.08, 0.95)
-theme_override_font_sizes/font_size = 11
-
-[node name="Log8" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=1252124037]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 1, 0.08, 1)
-theme_override_font_sizes/font_size = 11
-
 [node name="Cursor" type="Label" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=433217367]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22352941, 1, 0.078431375, 1)
 theme_override_font_sizes/font_size = 12
 text = ">_"
-
-[node name="Waveform" type="Control" parent="ThemeRoot/LogFeed/LogPanel/Messages" unique_id=183651737]
-custom_minimum_size = Vector2(0, 22)
-layout_mode = 2
-script = ExtResource("6_uagrg")
 
 [node name="Brackets" type="Control" parent="ThemeRoot/LogFeed/LogPanel" unique_id=544154349]
 layout_mode = 2
@@ -643,71 +623,71 @@ script = ExtResource("4_05wkq")
 color = Color(0.22352941, 1, 0.078431375, 1)
 
 [node name="Crosshair" type="Control" parent="ThemeRoot" unique_id=1893601392]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(100, 100)
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -30.0
-offset_top = -30.0
-offset_right = 30.0
-offset_bottom = 30.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
 mouse_filter = 2
 script = ExtResource("3_bh52a")
 metadata/_ops = [{
 "color": Color(0, 0.91764706, 1, 0.8),
 "draw": "line",
-"from": Vector2(30, 4),
-"to": Vector2(30, 16),
-"width": 1.5
+"from": Vector2(50, 8),
+"to": Vector2(50, 26),
+"width": 2.0
 }, {
 "color": Color(0, 0.91764706, 1, 0.8),
 "draw": "line",
-"from": Vector2(30, 44),
-"to": Vector2(30, 56),
-"width": 1.5
+"from": Vector2(50, 74),
+"to": Vector2(50, 92),
+"width": 2.0
 }, {
 "color": Color(0, 0.91764706, 1, 0.8),
 "draw": "line",
-"from": Vector2(4, 30),
-"to": Vector2(16, 30),
-"width": 1.5
+"from": Vector2(8, 50),
+"to": Vector2(26, 50),
+"width": 2.0
 }, {
 "color": Color(0, 0.91764706, 1, 0.8),
 "draw": "line",
-"from": Vector2(44, 30),
-"to": Vector2(56, 30),
-"width": 1.5
+"from": Vector2(74, 50),
+"to": Vector2(92, 50),
+"width": 2.0
 }, {
 "color": Color(0, 0.91764706, 1, 0.6),
 "draw": "line",
-"from": Vector2(28, 0),
-"to": Vector2(32, 0),
+"from": Vector2(46, 0),
+"to": Vector2(54, 0),
 "width": 1.0
 }, {
 "color": Color(0, 0.91764706, 1, 0.6),
 "draw": "line",
-"from": Vector2(28, 60),
-"to": Vector2(32, 60),
+"from": Vector2(46, 100),
+"to": Vector2(54, 100),
 "width": 1.0
 }, {
 "color": Color(0, 0.91764706, 1, 0.6),
 "draw": "line",
-"from": Vector2(0, 28),
-"to": Vector2(0, 32),
+"from": Vector2(0, 46),
+"to": Vector2(0, 54),
 "width": 1.0
 }, {
 "color": Color(0, 0.91764706, 1, 0.6),
 "draw": "line",
-"from": Vector2(60, 28),
-"to": Vector2(60, 32),
+"from": Vector2(100, 46),
+"to": Vector2(100, 54),
 "width": 1.0
 }, {
-"center": Vector2(30, 30),
+"center": Vector2(50, 50),
 "color": Color(0, 0.91764706, 1, 0.8),
 "draw": "circle",
-"radius": 1.5
+"radius": 2.0
 }]
 
 [node name="Scanlines" type="Control" parent="ThemeRoot" unique_id=1018500370]
