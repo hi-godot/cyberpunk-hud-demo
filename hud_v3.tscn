@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhi11tuav18tn" path="res://cyberpunk_hud.gd" id="1_wx3jc"]
 [ext_resource type="Theme" uid="uid://c7plsvocs4poy" path="res://themes/cyberpunk.tres" id="2_ng3fr"]
-[ext_resource type="Script" uid="uid://da3fqfqv6gtgm" path="res://addons/godot_ai/runtime/draw_recipe.gd" id="3_bh52a"]
+[ext_resource type="Script" path="res://scripts/v3_shapes.gd" id="3_bh52a"]
 [ext_resource type="Script" uid="uid://cpngs0m2iy4vo" path="res://scripts/brackets.gd" id="4_05wkq"]
 [ext_resource type="Script" uid="uid://66mx71dv8gpo" path="res://scripts/radar_sweep.gd" id="4_12sy4"]
 [ext_resource type="Script" uid="uid://bggfl6gccr63t" path="res://scripts/shield_gradient.gd" id="4_x3brr"]

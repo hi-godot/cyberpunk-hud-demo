@@ -18,7 +18,6 @@ run/unfocused_low_processor_mode_sleep_usec=6900.0
 [autoload]
 
 GameState="*res://autoload/game_state.gd"
-_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
@@ -30,10 +29,6 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Cyberpunk HUD Demo"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [input]
 

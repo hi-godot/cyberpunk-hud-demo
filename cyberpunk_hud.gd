@@ -33,9 +33,9 @@ func _ready() -> void:
 		$ThemeRoot/BottomLeft/AbilityBar/Ability3/CD3,
 	]
 	state_labels = [
-		$ThemeRoot/BottomLeft/AbilityBar/Ability1/State1,
-		$ThemeRoot/BottomLeft/AbilityBar/Ability2/State2,
-		$ThemeRoot/BottomLeft/AbilityBar/Ability3/State3,
+		get_node_or_null("ThemeRoot/BottomLeft/AbilityBar/Ability1/State1"),
+		get_node_or_null("ThemeRoot/BottomLeft/AbilityBar/Ability2/State2"),
+		get_node_or_null("ThemeRoot/BottomLeft/AbilityBar/Ability3/State3"),
 	]
 	ability_nodes = [
 		$ThemeRoot/BottomLeft/AbilityBar/Ability1,
@@ -150,15 +150,16 @@ func _set_displayed_credits(v: float) -> void:
 	ammo_label.text = _format_credits(int(round(v)))
 
 func _on_cooldown_changed(index: int, remaining: float) -> void:
-	if index >= 0 and index < cd_labels.size():
-		if remaining > 0.0:
-			cd_labels[index].text = "%.1f" % remaining
-			state_labels[index].text = "COOLDOWN"
-			state_labels[index].add_theme_color_override("font_color", _COOLDOWN_DIM)
-		else:
-			cd_labels[index].text = ["Q", "E", "R"][index]
-			state_labels[index].text = "ARMED"
-			state_labels[index].add_theme_color_override("font_color", _ABILITY_ACCENT_COLORS[index])
+	if index < 0 or index >= cd_labels.size():
+		return
+	var cooling := remaining > 0.0
+	cd_labels[index].text = "%.1f" % remaining if cooling else ["Q", "E", "R"][index]
+	# v1 has timers but no separate ability state labels.
+	var label := state_labels[index]
+	if label != null:
+		label.text = "COOLDOWN" if cooling else "ARMED"
+		var color: Color = _COOLDOWN_DIM if cooling else _ABILITY_ACCENT_COLORS[index]
+		label.add_theme_color_override("font_color", color)
 
 func _on_hp_direct_hit(_amount: float) -> void:
 	# Tiny jitter — just enough to register the hit without reading as a shake.
